@@ -277,6 +277,41 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important}
 }
+
+/* ---------- Ajustes Valve Club (16/12/2026): destaque, trilha, filtro, redes ---------- */
+.destaque-semana{margin:6px 0 22px}
+.destaque-semana>h2,.comece>h2{font-size:26px;letter-spacing:-.02em;margin:0 0 12px}
+.destaque-grid{display:grid;gap:10px}
+.destaque-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.destaque-card.big{border-color:var(--teal);background:var(--teal-soft)}
+.destaque-card h3{margin:8px 0 6px;font-size:21px;line-height:1.25}
+.destaque-card.small h3{font-size:17px}
+.destaque-card p{margin:0;color:var(--muted);font-size:15px}
+.destaque-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.comece{margin:6px 0 22px}
+.trilha{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.trilha a{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:700}
+.trilha .num{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.trilha a.done .num{background:var(--wa)}
+.trilha small{display:block;color:var(--muted);font-weight:400}
+.trilha-progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:0 0 12px}
+.trilha-progress i{display:block;height:100%;width:0;background:var(--wa);transition:width .3s}
+.gancho{margin:8px 0 6px;font-size:15.5px;color:var(--ink)}
+.gancho span{font-weight:800;color:var(--teal)}
+.theme-tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.theme-tag{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--teal-soft);color:var(--teal2);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.atualizado{font-size:14px;color:var(--muted);font-weight:700;margin:0 0 12px}
+.filtro-artigos{margin:0 0 18px;display:grid;gap:10px}
+.filtro-artigos input[type=search]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14.5px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.filtro-count{font-size:14px;color:var(--muted);margin:0}
+.acompanhe{display:grid;gap:10px}
+.acompanhe a{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);font-weight:700}
+.acompanhe svg{width:26px;height:26px;flex:0 0 26px;color:var(--teal)}
+.acompanhe small{display:block;color:var(--muted);font-weight:400}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -327,12 +362,27 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       </nav>
     </div>
 
-    <a class="authorial-teaser" href="#diretriz-isa-2026">
-      <span class="isa-badge">Diretriz · ISA 2026</span>
-      <h2>O que muda com a diretriz ISA 2026 de ATTRwt</h2>
-      <p>Por Glauberson Cardoso Vieira — MÉDICO — CRM-MG 30.939 · Cardiologia RQE 7.753 · Medicina Intensiva RQE 32.723</p>
-      <span class="teaser-cta">Ler a publicação ↓</span>
-    </a>
+    <div class="destaque-semana">
+      <h2>Destaque da semana</h2>
+      <div class="destaque-grid">
+        <a class="destaque-card big" href="#diretriz-isa-2026">
+          <span class="destaque-kicker">Publicação autoral · Diretriz ISA 2026</span>
+          <h3>O que muda com a diretriz ISA 2026 de ATTRwt</h3>
+          <p>Cinco pontos práticos da diretriz de diagnóstico e tratamento da ATTR wild-type — e o que eles mudam na conduta.</p>
+          <p>Por Glauberson Cardoso Vieira — MÉDICO — CRM-MG 30.939 · Cardiologia RQE 7.753 · Medicina Intensiva RQE 32.723</p>
+        </a>
+        <a class="destaque-card small" href="#artigo-destaque-1">
+          <span class="destaque-kicker">Artigo novo · Diagnóstico</span>
+          <h3>Eventos musculoesqueléticos e risco de amiloidose incidente na população geral</h3>
+          <p>Túnel do carpo, estenose espinhal e outros eventos musculoesqueléticos antecipam o risco de amiloidose?</p>
+        </a>
+        <a class="destaque-card small" href="#artigo-destaque-2">
+          <span class="destaque-kicker">Artigo novo · Diagnóstico</span>
+          <h3>Uso da ciência da implementação para melhorar o diagnóstico e o tratamento da amiloidose cardíaca</h3>
+          <p>Organizar o fluxo de diagnóstico aumenta a detecção e o início do tratamento?</p>
+        </a>
+      </div>
+    </div>
 
     <div class="hero-ctas">
       <a class="btn btn-wa" href="https://wa.me/553132867976?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20sobre%20amiloidose%20na%20Cl%C3%ADnica%20Naicce." target="_blank" rel="noopener">
@@ -341,6 +391,17 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       </a>
       <a class="btn btn-ghost" href="#artigos">Ver artigos recentes ↓</a>
       <a class="btn btn-ghost" href="#calculadora">Calculadora de amiloidose cardíaca</a>
+    </div>
+    <div class="comece" id="comece-por-aqui">
+      <h2>Comece por aqui</h2>
+      <div class="trilha-progress" aria-hidden="true"><i id="trilha-bar"></i></div>
+      <ol class="trilha">
+        <li><a href="#o-que-e" data-step="1"><span class="num">1</span><span>O que é<small>Entenda a doença e os tipos AL, ATTR e AA</small></span></a></li>
+        <li><a href="#sinais" data-step="2"><span class="num">2</span><span>Sinais de alerta<small>Os sinais que pedem investigação</small></span></a></li>
+        <li><a href="#diagnostico" data-step="3"><span class="num">3</span><span>Como confirma<small>O passo a passo para confirmar e tipar</small></span></a></li>
+        <li><a href="#tratamento" data-step="4"><span class="num">4</span><span>Tratamento hoje<small>Em linguagem direta, por tipo</small></span></a></li>
+        <li><a href="#calculadora" data-step="5"><span class="num">5</span><span>Calculadora<small>Avaliação estruturada, do dado clínico ao relatório</small></span></a></li>
+      </ol>
     </div>
     <p class="hero-note">Marcação de consulta é feita <strong>somente</strong> pelo WhatsApp da clínica, no (31) 3286-7976. Dúvidas de médicos e pacientes vão para o WhatsApp pessoal do Dr. Glauberson — nas abas <strong>Médicos</strong> e <strong>Pacientes</strong>, aqui embaixo.</p>
     <div class="snapshot">Conteúdo selecionado e resumido até <strong>16 de dezembro de 2026</strong> — incluindo, no topo dos artigos recentes, Rønborg et al. sobre eventos musculoesqueléticos e risco de amiloidose incidente na população geral (Eur J Prev Cardiol, 15/12), seguido de Chandrasekhar et al. sobre ciência da implementação no diagnóstico e tratamento da amiloidose cardíaca (BMJ Open Quality, 14/12) e Zhang et al. sobre neuropatia amiloide AL de início focal (Neurology, 14/12), seguidos dos 4 itens do ASH 2026 em amiloidose AL (Dara-VenD, gamgertamig, ALARIC e NEXICART-2), da diretriz da ISA para ATTR wild-type com cardiomiopatia (Palladini et al., Amyloid, 12/12), de Kostopoulos et al. sobre células tumorais circulantes na AL (J Clin Oncol, 11/12) e da meta-análise de 5 ensaios de fase 3 em ATTR-CM. Em caso de urgência — falta de ar intensa, desmaio ou dor no peito — procure atendimento de emergência.</div>
@@ -398,11 +459,25 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
   </div></section>
 
   <section id="artigos"><div class="wrap">
-    <div class="sec-head"><div class="eyebrow">Evidência recente</div><h2>Artigos recentes — com resumo em português</h2><p>Cada artigo abaixo traz o resumo no formato de abstract: <strong>Objetivo, Métodos, Resultados e Conclusão</strong>. Toque no título ou em “Ler o artigo original” para ir à fonte.</p></div>
-    <article class="authorial" id="diretriz-isa-2026">
+    <div class="sec-head"><div class="eyebrow">Evidência recente</div><p class="atualizado" id="artigos-atualizado">Atualizado em 16/12/2026</p>
+    <div class="filtro-artigos">
+      <input type="search" id="busca-artigos" placeholder="Buscar nos artigos (ex.: tafamidis, túnel do carpo, CAR-T)" aria-label="Buscar nos artigos">
+      <div class="chips" role="group" aria-label="Filtrar por tema">
+        <button type="button" class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="chip" data-filter="attr" aria-pressed="false">ATTR</button>
+        <button type="button" class="chip" data-filter="al" aria-pressed="false">AL</button>
+        <button type="button" class="chip" data-filter="diagnostico" aria-pressed="false">Diagnóstico</button>
+        <button type="button" class="chip" data-filter="tratamento" aria-pressed="false">Tratamento</button>
+        <button type="button" class="chip" data-filter="imagem" aria-pressed="false">Imagem</button>
+      </div>
+      <p class="filtro-count" id="filtro-count" aria-live="polite"></p>
+    </div>
+    <h2>Artigos recentes — com resumo em português</h2><p>Cada artigo abaixo traz o resumo no formato de abstract: <strong>Objetivo, Métodos, Resultados e Conclusão</strong>. Toque no título ou em “Ler o artigo original” para ir à fonte.</p></div>
+    <article class="authorial" id="diretriz-isa-2026" data-themes="attr tratamento diagnostico">
       <span class="isa-badge">Diretriz · ISA 2026</span>
       <h3>O que muda com a diretriz ISA 2026 de ATTRwt</h3>
       <p class="byline"><em>Por Glauberson Cardoso Vieira — MÉDICO — CRM-MG 30.939 · Cardiologia RQE 7.753 · Medicina Intensiva RQE 32.723</em></p>
+      <p class="gancho"><span>Pergunta que a publicação responde:</span> O que muda na conduta com a diretriz ISA 2026 de ATTRwt?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Tratamento</span><span class="theme-tag">Diagnóstico</span></div>
       <p>A Sociedade Internacional de Amiloidose (ISA) publicou, em dezembro de 2026, a diretriz de diagnóstico e tratamento da amiloidose por transtirretina do tipo selvagem (ATTRwt) — a forma sem mutação genética, cada vez mais reconhecida como causa de insuficiência cardíaca, sobretudo em homens mais velhos. É, hoje, a referência mais atual sobre o tema, com recomendações classificadas por classe e nível de evidência no padrão ACC/AHA.</p>
       <p>Li a diretriz na íntegra e destaco cinco pontos práticos — e o que eles mudam na minha conduta.</p>
       <h4>1. Suspeitar cedo continua sendo o passo decisivo</h4>
@@ -430,8 +505,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <button class="chip" data-filter="diag" aria-pressed="false">Diagnóstico e diretrizes</button>
     </div>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43193140/" target="_blank" rel="noopener">Eventos musculoesqueléticos e risco de amiloidose incidente na população geral</a></h3><span class="tag">Amiloidose • Eur J Prev Cardiol 2026 • Eventos musculoesqueléticos — Risco e identificação precoce</span><span class="meta">Rønborg SN, Greve AM, Christoffersen M et al. • 15 de dezembro de 2026 • Eur J Prev Cardiol 2026 • DOI 10.1093/eurjpc/zwag612 • PMID 43193140</span></div>
+    <article class="article" id="artigo-destaque-1" data-themes="diagnostico" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43193140/" target="_blank" rel="noopener">Eventos musculoesqueléticos e risco de amiloidose incidente na população geral</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Túnel do carpo, estenose espinhal e outros eventos musculoesqueléticos antecipam o risco de amiloidose?</p><div class="theme-tags"><span class="theme-tag">Diagnóstico</span></div><span class="tag">Amiloidose • Eur J Prev Cardiol 2026 • Eventos musculoesqueléticos — Risco e identificação precoce</span><span class="meta">Rønborg SN, Greve AM, Christoffersen M et al. • 15 de dezembro de 2026 • Eur J Prev Cardiol 2026 • DOI 10.1093/eurjpc/zwag612 • PMID 43193140</span></div>
       <p class="meta article-citation">Musculoskeletal events and risk of incident amyloidosis in the general population — Rønborg SN, Greve AM, Christoffersen M et al. • European Journal of Preventive Cardiology. 15 de dezembro de 2026. doi: 10.1093/eurjpc/zwag612. PMID: 43193140</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Determinar se eventos musculoesqueléticos estavam associados a maior risco de amiloidose incidente na população geral, a fim de identificar os pacientes mais precocemente.</p>
@@ -442,8 +517,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43193140/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43187185/" target="_blank" rel="noopener">Uso da ciência da implementação para melhorar o diagnóstico e o tratamento da amiloidose cardíaca: uma abordagem custo-efetiva</a></h3><span class="tag">Amiloidose cardíaca • BMJ Open Quality 2026 • Ciência da implementação — Diagnóstico e tratamento</span><span class="meta">Chandrasekhar M et al. • 14 de dezembro de 2026 • BMJ Open Qual 2026;15(4):e004409 • DOI 10.1136/bmjoq-2026-004409 • PMID 43187185</span></div>
+    <article class="article" id="artigo-destaque-2" data-themes="diagnostico" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43187185/" target="_blank" rel="noopener">Uso da ciência da implementação para melhorar o diagnóstico e o tratamento da amiloidose cardíaca: uma abordagem custo-efetiva</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Organizar o fluxo de diagnóstico aumenta a detecção e o início do tratamento?</p><div class="theme-tags"><span class="theme-tag">Diagnóstico</span></div><span class="tag">Amiloidose cardíaca • BMJ Open Quality 2026 • Ciência da implementação — Diagnóstico e tratamento</span><span class="meta">Chandrasekhar M et al. • 14 de dezembro de 2026 • BMJ Open Qual 2026;15(4):e004409 • DOI 10.1136/bmjoq-2026-004409 • PMID 43187185</span></div>
       <p class="meta article-citation">Use of implementation science to improve cardiac amyloidosis diagnosis and treatment: a cost-effective approach — Chandrasekhar M et al. • BMJ Open Quality. 14 de dezembro de 2026;15(4):e004409. doi: 10.1136/bmjoq-2026-004409. PMID: 43187185</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> A amiloidose cardíaca permanece significativamente subdiagnosticada apesar das terapias modificadoras da doença eficazes; avaliar uma iniciativa de melhoria da qualidade para melhorar detecção e tratamento em centro terciário.</p>
@@ -454,8 +529,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43187185/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43186204/" target="_blank" rel="noopener">Da neuropatia amiloide AL focal às mononeuropatias múltiplas ou plexopatias: características clinicopatológicas e desfechos de longo prazo</a></h3><span class="tag">AL • Neurology 2027 • Neuropatia amiloide focal — Clinicopatologia e desfechos</span><span class="meta">Zhang T et al. • 14 de dezembro de 2026 (Epub) • Neurology 2027;108(1):e218903 • DOI 10.1212/WNL.0000000000218903 • PMID 43186204</span></div>
+    <article class="article" data-themes="al diagnostico" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43186204/" target="_blank" rel="noopener">Da neuropatia amiloide AL focal às mononeuropatias múltiplas ou plexopatias: características clinicopatológicas e desfechos de longo prazo</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Como se apresenta a neuropatia amiloide AL quando começa focal?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Diagnóstico</span></div><span class="tag">AL • Neurology 2027 • Neuropatia amiloide focal — Clinicopatologia e desfechos</span><span class="meta">Zhang T et al. • 14 de dezembro de 2026 (Epub) • Neurology 2027;108(1):e218903 • DOI 10.1212/WNL.0000000000218903 • PMID 43186204</span></div>
       <p class="meta article-citation">From Focal Light Chain Amyloid Neuropathy to Multiple Mononeuropathies or Plexopathies: Clinicopathologic Features and Long-Term Outcomes — Zhang T et al. • Neurology. 12 de janeiro de 2027;108(1):e218903; Epub em 14 de dezembro de 2026. doi: 10.1212/WNL.0000000000218903. PMID: 43186204</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Caracterizar a neuropatia amiloide AL de início focal, forma rara em lesão focal macroscópica de nervo periférico, em contraste com a polineuropatia dependente do comprimento típica.</p>
@@ -466,33 +541,33 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43186204/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Congresso</span><h3><a href="https://onlineprogram.hematology.org/paper-details.aspx?pid=688675" target="_blank" rel="noopener">Dara-VenD em primeira linha na amiloidose AL com t(11;14)</a></h3><span class="tag">AL • ASH 2026 • Resumo #825 • Fase 2, braço único</span><span class="meta">14 de dezembro de 2026 • 38 pacientes</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Congresso</span><h3><a href="https://onlineprogram.hematology.org/paper-details.aspx?pid=688675" target="_blank" rel="noopener">Dara-VenD em primeira linha na amiloidose AL com t(11;14)</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Dara-VenD em primeira linha funciona na AL com t(11;14)?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • ASH 2026 • Resumo #825 • Fase 2, braço único</span><span class="meta">14 de dezembro de 2026 • 38 pacientes</span></div>
       <p class="meta article-citation">Guan A, Xu Y, Xiong X et al.</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4><p><b>Objetivo:</b> avaliar daratumumabe + venetoclax + dexametasona (Dara-VenD) como tratamento inicial da amiloidose AL recém-diagnosticada com t(11;14), alteração associada a pior resposta a esquemas com bortezomibe e a dependência de BCL-2.</p><p><b>Métodos:</b> estudo prospectivo de fase 2, braço único, com 38 pacientes (idade mediana de 61 anos; acometimento cardíaco em 86,8%; estágio IIIB em apenas 2,6%). Desfecho primário: resposta completa (RC) + resposta parcial muito boa (VGPR) aos 3 meses.</p><p><b>Resultados:</b> RC+VGPR de 88,6% aos 3 meses (RC de 54,3%). Resposta cardíaca de 70,6% (12/17) entre os avaliáveis aos 12 meses; a melhor resposta cardíaca na coorte foi de 51,5% (17/33). Houve 3 mortes cardíacas nos primeiros 3 meses.</p><p><b>Conclusão:</b> regime muito ativo, com respostas rápidas e profundas nessa população selecionada. Resultados preliminares, sem grupo controle e com pouquíssimos pacientes em estágio IIIB — não extrapolar para a AL cardíaca avançada.</p><p><b>Nota:</b> Apresentado no ASH 2026 (12–15/12); incluído a partir da vigilância científica de 14/12/2026, com dados conferidos no resumo oficial #825.</p></div>
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://onlineprogram.hematology.org/paper-details.aspx?pid=688675" target="_blank" rel="noopener">Fonte: resumo oficial ASH #825</a></div>
     </article>
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Congresso</span><h3><a href="https://www.hematologyadvisor.com/reports/gamgertamig-al-amyloidosis-rapid-durable-response-treatment-risk/" target="_blank" rel="noopener">Gamgertamig (BCMA/CD3) na amiloidose AL recém-diagnosticada</a></h3><span class="tag">AL • ASH 2026 • Fase 2, braço único</span><span class="meta">14 de dezembro de 2026 • 21 pacientes</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Congresso</span><h3><a href="https://www.hematologyadvisor.com/reports/gamgertamig-al-amyloidosis-rapid-durable-response-treatment-risk/" target="_blank" rel="noopener">Gamgertamig (BCMA/CD3) na amiloidose AL recém-diagnosticada</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Gamgertamig em monoterapia trata a AL recém-diagnosticada?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • ASH 2026 • Fase 2, braço único</span><span class="meta">14 de dezembro de 2026 • 21 pacientes</span></div>
       <p class="meta article-citation">Zhou J et al.</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4><p><b>Objetivo:</b> avaliar o gamgertamig, anticorpo biespecífico BCMA/CD3, em baixa dose e monoterapia na amiloidose AL recém-diagnosticada.</p><p><b>Métodos:</b> estudo de fase 2 unicêntrico (AL-003) com 21 pacientes sem tratamento prévio, 81% com acometimento cardíaco; seguimento mediano de 9,5 meses.</p><p><b>Resultados:</b> 100% dos pacientes atingiram VGPR ou melhor, com resposta completa em 81%. A toxicidade foi sobretudo infecciosa — infecções de grau ≥3 em 47,6% — e houve 2 mortes súbitas (9,5%).</p><p><b>Conclusão:</b> respostas hematológicas universais e profundas em uma coorte pequena; falta seguimento longo e estudo randomizado para estabelecer durabilidade e benefício de sobrevida.</p><p><b>Nota:</b> Apresentado no ASH 2026; incluído a partir da vigilância científica de 14/12/2026, com dados conferidos na cobertura do Hematology Advisor.</p></div>
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.hematologyadvisor.com/reports/gamgertamig-al-amyloidosis-rapid-durable-response-treatment-risk/" target="_blank" rel="noopener">Fonte: Hematology Advisor</a></div>
     </article>
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Congresso</span><h3><a href="https://www.globenewswire.com/news-release/2026/12/14/3420726/0/en/autolus-therapeutics-announces-clinical-data-presentations-at-american-society-of-hematology-ash-annual-meeting-2026.html" target="_blank" rel="noopener">ALARIC: CAR-T anti-BCMA na amiloidose AL recidivada/refratária</a></h3><span class="tag">AL • ASH 2026 • ALARIC (fase 1)</span><span class="meta">14 de dezembro de 2026 • 6 avaliáveis na coorte 1</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Congresso</span><h3><a href="https://www.globenewswire.com/news-release/2026/12/14/3420726/0/en/autolus-therapeutics-announces-clinical-data-presentations-at-american-society-of-hematology-ash-annual-meeting-2026.html" target="_blank" rel="noopener">ALARIC: CAR-T anti-BCMA na amiloidose AL recidivada/refratária</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> CAR-T anti-BCMA é opção na AL recidivada ou refratária?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • ASH 2026 • ALARIC (fase 1)</span><span class="meta">14 de dezembro de 2026 • 6 avaliáveis na coorte 1</span></div>
       <p class="meta article-citation">Lee L et al.</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4><p><b>Objetivo:</b> avaliar células CAR-T anti-BCMA (coorte 1 do estudo ALARIC) em pacientes com amiloidose AL recidivada ou refratária.</p><p><b>Métodos:</b> estudo de fase 1; 6 pacientes avaliáveis na coorte 1, com seguimento mediano de 5,5 meses.</p><p><b>Resultados:</b> resposta completa hematológica nos 6 avaliáveis, sem ICANS. Sem resposta cardíaca aos 3 meses (0/2), com resposta renal em 2/3 avaliáveis; um paciente tinha evidência de resposta cardíaca aos 6 meses. Na coorte 2, o primeiro paciente tratado morreu por pneumonia multirresistente e insuficiência respiratória.</p><p><b>Conclusão:</b> respostas hematológicas profundas e precoces em poucos pacientes; benefício cardíaco ainda não demonstrado no curto prazo e risco infeccioso relevante.</p><p><b>Nota:</b> Apresentado no ASH 2026; incluído a partir da vigilância científica de 14/12/2026, com dados conferidos no comunicado da Autolus Therapeutics.</p></div>
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.globenewswire.com/news-release/2026/12/14/3420726/0/en/autolus-therapeutics-announces-clinical-data-presentations-at-american-society-of-hematology-ash-annual-meeting-2026.html" target="_blank" rel="noopener">Fonte: comunicado Autolus / GlobeNewswire</a></div>
     </article>
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Congresso</span><h3><a href="https://www.rttnews.com/3694855/immixbio-reports-89-cr-rate-potential-98-with-nxc-201-in-al-amyloidosis.aspx?type=alleco" target="_blank" rel="noopener">NEXICART-2 (NXC-201, CAR-T) na amiloidose AL</a></h3><span class="tag">AL • ASH 2026 • Apresentação de 14/12 • CAR-T</span><span class="meta">14 de dezembro de 2026 • Só o interino prévio — RC 89%</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Congresso</span><h3><a href="https://www.rttnews.com/3694855/immixbio-reports-89-cr-rate-potential-98-with-nxc-201-in-al-amyloidosis.aspx?type=alleco" target="_blank" rel="noopener">NEXICART-2 (NXC-201, CAR-T) na amiloidose AL</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> O que o NEXICART-2 mostra do CAR-T NXC-201 na AL?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • ASH 2026 • Apresentação de 14/12 • CAR-T</span><span class="meta">14 de dezembro de 2026 • Só o interino prévio — RC 89%</span></div>
       
       <div class="abstract"><h4>Resumo — abstract em português</h4><p><b>Objetivo:</b> avaliar o NXC-201, terapia CAR-T, em pacientes com amiloidose AL (estudo NEXICART-2).</p><p><b>Métodos:</b> análise interina divulgada antes da apresentação no ASH 2026; os dados da apresentação de 14/12 ainda não estavam disponíveis na vigilância científica de 14/12/2026.</p><p><b>Resultados:</b> resposta completa de 89% (40/45) na análise interina prévia.</p><p><b>Conclusão:</b> aguardar os dados completos da apresentação antes de interpretar eficácia, durabilidade e segurança.</p><p><b>Nota:</b> Incluído a partir da vigilância científica de 14/12/2026; naquele momento, os dados da apresentação no ASH ainda não estavam disponíveis — por isso consta aqui só o interino prévio, com esta ressalva.</p></div>
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.rttnews.com/3694855/immixbio-reports-89-cr-rate-potential-98-with-nxc-201-in-al-amyloidosis.aspx?type=alleco" target="_blank" rel="noopener">Fonte: RTTNews (interino prévio)</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Diretriz</span><h3><a href="https://www.tandfonline.com/doi/abs/10.1080/13506129.2026.2774868" target="_blank" rel="noopener">Diagnóstico e tratamento da amiloidose ATTR wild-type: diretrizes da ISA</a></h3><span class="tag">ATTR wild-type • Amyloid 2026 • Diretriz ISA — Diagnóstico, tratamento e monitoramento</span><span class="meta">Palladini G et al. • 12 de dezembro de 2026 • Amyloid 2026 • DOI 10.1080/13506129.2026.2774868</span></div>
+    <article class="article" data-themes="attr tratamento" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Diretriz</span><h3><a href="https://www.tandfonline.com/doi/abs/10.1080/13506129.2026.2774868" target="_blank" rel="noopener">Diagnóstico e tratamento da amiloidose ATTR wild-type: diretrizes da ISA</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> O que a diretriz ISA recomenda para diagnosticar e tratar a ATTR wild-type?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Tratamento</span></div><span class="tag">ATTR wild-type • Amyloid 2026 • Diretriz ISA — Diagnóstico, tratamento e monitoramento</span><span class="meta">Palladini G et al. • 12 de dezembro de 2026 • Amyloid 2026 • DOI 10.1080/13506129.2026.2774868</span></div>
       <p class="meta article-citation">Diagnosis and treatment of ATTR wild type amyloidosis: ISA guidelines — Palladini G, Damy T, Dorbala S, Fine N, Garcia-Pavia P, Gillmore JD, Hanna M, Korczyk D, Koyama J, Maurer MS, Ruberg FL, aus dem Siepen F, Grogan M • Amyloid. Publicado em 12 de dezembro de 2026. doi: 10.1080/13506129.2026.2774868</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Apresentar as recomendações de consenso da International Society of Amyloidosis (ISA) para o diagnóstico, o tratamento e o monitoramento da amiloidose sistêmica por transtirretina wild-type com cardiomiopatia (ATTRwt-CM), causa cada vez mais reconhecida de insuficiência cardíaca, predominantemente em homens idosos.</p>
@@ -503,8 +578,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.tandfonline.com/doi/abs/10.1080/13506129.2026.2774868" target="_blank" rel="noopener">Ler a fonte original — Amyloid (Taylor &amp; Francis)</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://www.mdpi.com/2308-3425/13/12/660" target="_blank" rel="noopener">Remodelamento ventricular e padrões de strain na amiloidose cardíaca AL e ATTR: estudo exploratório de ressonância magnética cardíaca</a></h3><span class="tag">Amiloidose cardíaca AL e ATTR • J Cardiovasc Dev Dis 2026 • RMC — Remodelamento e strain</span><span class="meta">Magomedova Z et al. • 12 de dezembro de 2026 • Journal of Cardiovascular Development and Disease 2026, 13(12), 660 • DOI 10.3390/jcdd13120660</span></div>
+    <article class="article" data-themes="imagem diagnostico" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://www.mdpi.com/2308-3425/13/12/660" target="_blank" rel="noopener">Remodelamento ventricular e padrões de strain na amiloidose cardíaca AL e ATTR: estudo exploratório de ressonância magnética cardíaca</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Ressonância e strain diferenciam o remodelamento na AL e na ATTR?</p><div class="theme-tags"><span class="theme-tag">Imagem</span><span class="theme-tag">Diagnóstico</span></div><span class="tag">Amiloidose cardíaca AL e ATTR • J Cardiovasc Dev Dis 2026 • RMC — Remodelamento e strain</span><span class="meta">Magomedova Z et al. • 12 de dezembro de 2026 • Journal of Cardiovascular Development and Disease 2026, 13(12), 660 • DOI 10.3390/jcdd13120660</span></div>
       <p class="meta article-citation">Ventricular Remodeling and Strain Patterns in AL and ATTR Cardiac Amyloidosis: An Exploratory CMR Study — Magomedova Z, Chernyshova T, Pershina E, Shchekochikhin D, Komarov R, Babakova N, Chanakhchian F, Andreev D • Journal of Cardiovascular Development and Disease 2026, 13(12), 660. Publicado em 12 de dezembro de 2026. doi: 10.3390/jcdd13120660</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Comparar padrões de remodelamento ventricular e de strain derivados de imagens cine de rotina da ressonância magnética cardíaca (RMC) entre amiloidose cardíaca AL e ATTR, suas associações com o subtipo amiloide e se parâmetros selecionados acrescentam discriminação além de idade e sexo.</p>
@@ -515,8 +590,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.mdpi.com/2308-3425/13/12/660" target="_blank" rel="noopener">Ler o artigo original — J Cardiovasc Dev Dis</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43171547/" target="_blank" rel="noopener">Células tumorais circulantes como biomarcador prognóstico na amiloidose de cadeia leve recém-diagnosticada</a></h3><span class="tag">AL • J Clin Oncol 2026 • Células tumorais circulantes — Biomarcador prognóstico</span><span class="meta">Kostopoulos IV et al. • 11 de dezembro de 2026 • Journal of Clinical Oncology 2026, online ahead of print • DOI 10.1200/JCO-25-02931 • PMID 43171547</span></div>
+    <article class="article" data-themes="al diagnostico" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43171547/" target="_blank" rel="noopener">Células tumorais circulantes como biomarcador prognóstico na amiloidose de cadeia leve recém-diagnosticada</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Células tumorais circulantes preveem prognóstico na AL nova?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Diagnóstico</span></div><span class="tag">AL • J Clin Oncol 2026 • Células tumorais circulantes — Biomarcador prognóstico</span><span class="meta">Kostopoulos IV et al. • 11 de dezembro de 2026 • Journal of Clinical Oncology 2026, online ahead of print • DOI 10.1200/JCO-25-02931 • PMID 43171547</span></div>
       <p class="meta article-citation">Circulating Tumor Cells as a Prognostic Biomarker in Newly Diagnosed Light-Chain Amyloidosis — Kostopoulos IV et al. • Journal of Clinical Oncology. 11 de dezembro de 2026 (online ahead of print). doi: 10.1200/JCO-25-02931. PMID: 43171547</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar a prevalência e o significado clínico das células tumorais circulantes (CTCs) em pacientes com amiloidose de cadeia leve (AL) recém-diagnosticada, nos quais esse biomarcador prognóstico ainda era pouco definido.</p>
@@ -527,8 +602,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43171547/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43162339/" target="_blank" rel="noopener">Perda da expressão produtiva de IGH nos clones de plasmócitos associa-se a fenótipo cardíaco de alto risco na amiloidose sistêmica de cadeia leve</a></h3><span class="tag">AL • Haematologica 2026 • Cadeia leve — Fenótipo cardíaco de alto risco</span><span class="meta">Wang X et al. • 10 de dezembro de 2026 • Haematologica 2026 • DOI 10.3324/haematol.2026.301830 • PMID 43162339</span></div>
+    <article class="article" data-themes="al diagnostico" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43162339/" target="_blank" rel="noopener">Perda da expressão produtiva de IGH nos clones de plasmócitos associa-se a fenótipo cardíaco de alto risco na amiloidose sistêmica de cadeia leve</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Clone só de cadeia leve marca fenótipo cardíaco de alto risco na AL?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Diagnóstico</span></div><span class="tag">AL • Haematologica 2026 • Cadeia leve — Fenótipo cardíaco de alto risco</span><span class="meta">Wang X et al. • 10 de dezembro de 2026 • Haematologica 2026 • DOI 10.3324/haematol.2026.301830 • PMID 43162339</span></div>
       <p class="meta article-citation">Loss of productive IGH expression in plasma cell clones is associated with a cardiac high-risk phenotype in systemic light-chain amyloidosis — Wang X et al. • Haematologica. 10 de dezembro de 2026. doi: 10.3324/haematol.2026.301830. PMID: 43162339</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Investigar se o padrão “LC-only” na amiloidose AL — cadeia leve livre detectável sem imunoglobulina monoclonal intacta na imunofixação — é um estado biológico real e se está associado a apresentação clínica distinta.</p>
@@ -539,8 +614,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43162339/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43161514/" target="_blank" rel="noopener">Associação entre doença arterial coronariana e amiloidose cardíaca</a></h3><span class="tag">Amiloidose cardíaca • Curr Cardiol Rep 2026 • DAC — Diagnóstico diferencial</span><span class="meta">Chacar S et al. • 10 de dezembro de 2026 • Current Cardiology Reports 2026;28(1):143 • DOI 10.1007/s11886-026-02448-3 • PMID 43161514</span></div>
+    <article class="article" data-themes="diagnostico" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43161514/" target="_blank" rel="noopener">Associação entre doença arterial coronariana e amiloidose cardíaca</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Doença coronariana e amiloidose cardíaca: quanto se sobrepõem?</p><div class="theme-tags"><span class="theme-tag">Diagnóstico</span></div><span class="tag">Amiloidose cardíaca • Curr Cardiol Rep 2026 • DAC — Diagnóstico diferencial</span><span class="meta">Chacar S et al. • 10 de dezembro de 2026 • Current Cardiology Reports 2026;28(1):143 • DOI 10.1007/s11886-026-02448-3 • PMID 43161514</span></div>
       <p class="meta article-citation">Association of Coronary Artery Disease with Cardiac Amyloidosis — Chacar S et al. • Current Cardiology Reports. 10 de dezembro de 2026;28(1):143. doi: 10.1007/s11886-026-02448-3. PMID: 43161514</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Revisar a prevalência de doença arterial coronariana (DAC) na amiloidose cardíaca, a contribuição da infiltração amiloide para a isquemia, as estratégias para distinguir cardiomiopatia isquêmica de infiltrativa e as implicações clínicas da doença coexistente.</p>
@@ -551,8 +626,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43161514/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43159736/" target="_blank" rel="noopener">Rendimento da triagem à beira do leito para amiloidose cardíaca por transtirretina em idosos encaminhados para implante de dispositivo após síncope</a></h3><span class="tag">ATTR • Eur J Prev Cardiol 2026 • Triagem — Síncope e implante de dispositivo</span><span class="meta">Fumagalli et al. • 9 de dezembro de 2026 • European Journal of Preventive Cardiology 2026 • Rapid Communication, online ahead of print • DOI 10.1093/eurjpc/zwag618 • PMID 43159736</span></div>
+    <article class="article" data-themes="attr diagnostico" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43159736/" target="_blank" rel="noopener">Rendimento da triagem à beira do leito para amiloidose cardíaca por transtirretina em idosos encaminhados para implante de dispositivo após síncope</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Triagem à beira do leito encontra ATTR em idosos pré-dispositivo?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Diagnóstico</span></div><span class="tag">ATTR • Eur J Prev Cardiol 2026 • Triagem — Síncope e implante de dispositivo</span><span class="meta">Fumagalli et al. • 9 de dezembro de 2026 • European Journal of Preventive Cardiology 2026 • Rapid Communication, online ahead of print • DOI 10.1093/eurjpc/zwag618 • PMID 43159736</span></div>
       <p class="meta article-citation">Yield of bedside screening for transthyretin cardiac amyloidosis in older adults referred for device implantation after syncope — Fumagalli C, Micillo M, Giuliano O, Notte A, Scalone F, Perlini S, Cappelli F, Limongelli G, Ungar A, Marfella R, Landolfi A, Sardu C, Buttari F • European Journal of Preventive Cardiology. 9 de dezembro de 2026 (Rapid Communication, online ahead of print). doi: 10.1093/eurjpc/zwag618. PMID: 43159736</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar o rendimento de uma triagem pragmática à beira do leito para amiloidose cardíaca por transtirretina (ATTR-CM) em idosos encaminhados para implante de dispositivo após síncope.</p>
@@ -563,8 +638,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43159736/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://www.mdpi.com/2227-9059/14/12/2905" target="_blank" rel="noopener">Diagnóstico e classificação da amiloidose sistêmica por análise proteômica baseada em espectrometria de massa de espécimes de biópsia fresca</a></h3><span class="tag">Diagnóstico • Biomedicines 2026 • Espectrometria de massa — Biópsia fresca</span><span class="meta">Guan et al. • 9 de dezembro de 2026 • Biomedicines 2026, 14(12), 2905 • DOI 10.3390/biomedicines14122905</span></div>
+    <article class="article" data-themes="diagnostico" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://www.mdpi.com/2227-9059/14/12/2905" target="_blank" rel="noopener">Diagnóstico e classificação da amiloidose sistêmica por análise proteômica baseada em espectrometria de massa de espécimes de biópsia fresca</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Espectrometria de massa em tecido fresco tipa a amiloidose?</p><div class="theme-tags"><span class="theme-tag">Diagnóstico</span></div><span class="tag">Diagnóstico • Biomedicines 2026 • Espectrometria de massa — Biópsia fresca</span><span class="meta">Guan et al. • 9 de dezembro de 2026 • Biomedicines 2026, 14(12), 2905 • DOI 10.3390/biomedicines14122905</span></div>
       <p class="meta article-citation">Diagnosis and Classification of Systemic Amyloidosis by Mass Spectrometry-Based Proteomic Analysis of Fresh Biopsy Specimens — Guan A et al. • Biomedicines 2026, 14(12), 2905. doi: 10.3390/biomedicines14122905</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar um protocolo de espectrometria de massa em tecido fresco, independente do Vermelho Congo, para o diagnóstico e a subtipagem da amiloidose sistêmica.</p>
@@ -575,8 +650,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.mdpi.com/2227-9059/14/12/2905" target="_blank" rel="noopener">Ler o artigo original — Biomedicines</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43153085/" target="_blank" rel="noopener">Terapia de curta duração com daratumumabe-dexametasona em pacientes com amiloidose AL: estudo de mundo real</a></h3><span class="tag">AL • Int J Hematol 2026 • Daratumumabe — Curso curto</span><span class="meta">Hu et al. • Publicado online em 8 de dezembro de 2026 • DOI 10.1007/s12185-026-04341-9 • PMID 43153085</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43153085/" target="_blank" rel="noopener">Terapia de curta duração com daratumumabe-dexametasona em pacientes com amiloidose AL: estudo de mundo real</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Daratumumabe por curso curto basta após resposta profunda na AL?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • Int J Hematol 2026 • Daratumumabe — Curso curto</span><span class="meta">Hu et al. • Publicado online em 8 de dezembro de 2026 • DOI 10.1007/s12185-026-04341-9 • PMID 43153085</span></div>
       <p class="meta article-citation">Short-course daratumumab-dexamethasone therapy in patients with AL amyloidosis: a real-world study — Hu C et al. • International Journal of Hematology 2026. Publicado online em 8 de dezembro de 2026. doi: 10.1007/s12185-026-04341-9. PMID: 43153085</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar os desfechos e a segurança de esquemas curtos (até 6 ciclos) com daratumumabe em pacientes com amiloidose AL que alcançaram resposta hematológica profunda (pelo menos muito boa resposta parcial) no momento da interrupção.</p>
@@ -587,8 +662,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43153085/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43151758/" target="_blank" rel="noopener">Eficácia e segurança de venetoclax mais dexametasona na amiloidose de cadeia leve recém-diagnosticada com translocação (11;14): estudo prospectivo, multicêntrico, de fase 2</a></h3><span class="tag">AL • HemaSphere 2026 • Venetoclax — t(11;14) • Fase 2</span><span class="meta">Guan et al. • 7 de dezembro de 2026 • HemaSphere 2026, 10(12), e70536 • DOI 10.1002/hem3.70536 • PMID 43151758</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43151758/" target="_blank" rel="noopener">Eficácia e segurança de venetoclax mais dexametasona na amiloidose de cadeia leve recém-diagnosticada com translocação (11;14): estudo prospectivo, multicêntrico, de fase 2</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Venetoclax + dexametasona em primeira linha na AL com t(11;14)?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • HemaSphere 2026 • Venetoclax — t(11;14) • Fase 2</span><span class="meta">Guan et al. • 7 de dezembro de 2026 • HemaSphere 2026, 10(12), e70536 • DOI 10.1002/hem3.70536 • PMID 43151758</span></div>
       <p class="meta article-citation">Efficacy and safety of venetoclax plus dexamethasone in newly diagnosed light-chain amyloidosis with translocation (11;14): A prospective, multicenter, Phase 2 study — Guan A et al. • HemaSphere 2026, 10(12), e70536. doi: 10.1002/hem3.70536. PMID: 43151758</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar venetoclax associado à dexametasona como primeira linha em pacientes recém-diagnosticados com amiloidose AL e translocação (11;14), grupo com dependência de BCL-2 e piores desfechos com inibidores de proteassoma.</p>
@@ -599,8 +674,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43151758/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://www.internationaljournalofcardiology.com/inpress" target="_blank" rel="noopener">Patomorfologia associada de forma preditiva a eventos cardiovasculares em pacientes com amiloidose cardíaca por transtirretina</a></h3><span class="tag">ATTR • Int J Cardiol 2026 • No prelo — Patomorfologia e eventos cardiovasculares</span><span class="meta">Kanamori et al. • International Journal of Cardiology • Artigos no prelo (articles in press), dezembro de 2026</span></div>
+    <article class="article" data-themes="attr diagnostico" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://www.internationaljournalofcardiology.com/inpress" target="_blank" rel="noopener">Patomorfologia associada de forma preditiva a eventos cardiovasculares em pacientes com amiloidose cardíaca por transtirretina</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> O padrão do depósito na biópsia prevê eventos cardiovasculares na ATTR?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Diagnóstico</span></div><span class="tag">ATTR • Int J Cardiol 2026 • No prelo — Patomorfologia e eventos cardiovasculares</span><span class="meta">Kanamori et al. • International Journal of Cardiology • Artigos no prelo (articles in press), dezembro de 2026</span></div>
       <p class="meta article-citation">Pathomorphology is predictively associated with cardiovascular events in patients with cardiac transthyretin amyloidosis — Hiromitsu Kanamori • International Journal of Cardiology. Listado entre os artigos no prelo do periódico, dezembro de 2026.</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar se a patomorfologia — o padrão histológico do depósito de amiloide no tecido cardíaco, como o examinado na biópsia endomiocárdica — se associa a eventos cardiovasculares em pacientes com amiloidose cardíaca por transtirretina (ATTR).</p>
@@ -611,8 +686,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.internationaljournalofcardiology.com/inpress" target="_blank" rel="noopener">Ver a listagem de artigos no prelo — Int J Cardiol</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://link.springer.com/article/10.1186/s12903-026-08669-w" target="_blank" rel="noopener">Sintomas orofaciais e caminhos diagnósticos em pacientes com arterite de células gigantes: série de casos retrospectiva sob a perspectiva odontológica</a></h3><span class="tag">Diagnóstico diferencial • BMC Oral Health 2026 • Claudicação da mandíbula</span><span class="meta">Willmen et al. • BMC Oral Health 2026 • Série de casos retrospectiva • 6 pacientes • DOI 10.1186/s12903-026-08669-w</span></div>
+    <article class="article" data-themes="diagnostico" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://link.springer.com/article/10.1186/s12903-026-08669-w" target="_blank" rel="noopener">Sintomas orofaciais e caminhos diagnósticos em pacientes com arterite de células gigantes: série de casos retrospectiva sob a perspectiva odontológica</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Sintomas orofaciais atrasam o diagnóstico da arterite de células gigantes?</p><div class="theme-tags"><span class="theme-tag">Diagnóstico</span></div><span class="tag">Diagnóstico diferencial • BMC Oral Health 2026 • Claudicação da mandíbula</span><span class="meta">Willmen et al. • BMC Oral Health 2026 • Série de casos retrospectiva • 6 pacientes • DOI 10.1186/s12903-026-08669-w</span></div>
       <p class="meta article-citation">Orofacial symptoms and diagnostic pathways in patients with giant cell arteritis (GCA): a retrospective case series from a dental perspective — Willmen T, Willmen L, Döring K, et al. • BMC Oral Health (2026). doi: 10.1186/s12903-026-08669-w. O estudo retoma o tema do artigo clássico de Reiter et al. (J Orofac Pain, 2009) sobre arterite de células gigantes confundida com disfunção temporomandibular.</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Analisar os sintomas orofaciais, os caminhos diagnósticos e os fatores que contribuem para o atraso no diagnóstico da arterite de células gigantes (ACG), doença cujas manifestações orofaciais podem imitar disfunção temporomandibular (DTM) e outras condições odontológicas.</p>
@@ -623,8 +698,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://link.springer.com/article/10.1186/s12903-026-08669-w" target="_blank" rel="noopener">Ler o artigo original — BMC Oral Health</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://www.jhsgo.org/article/S2589-5141(26)00287-2/fulltext" target="_blank" rel="noopener">Diagnósticos de sinais de alerta de amiloidose no pré-operatório e amiloidose posterior após a liberação do túnel do carpo: análise multicêntrica com pareamento por escore de propensão e modelo de Cox</a></h3><span class="tag">Diagnóstico • J Hand Surg Glob Online 2026 • Sinais de alerta — Túnel do carpo</span><span class="meta">Ebel et al. • Publicado online em 4 de dezembro de 2026 • Estudo retrospectivo multicêntrico • 804 pacientes por coorte após pareamento • DOI 10.1016/j.jhsg.2026.101232</span></div>
+    <article class="article" data-themes="diagnostico" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://www.jhsgo.org/article/S2589-5141(26)00287-2/fulltext" target="_blank" rel="noopener">Diagnósticos de sinais de alerta de amiloidose no pré-operatório e amiloidose posterior após a liberação do túnel do carpo: análise multicêntrica com pareamento por escore de propensão e modelo de Cox</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Sinais de alerta antes da cirurgia do túnel do carpo preveem amiloidose?</p><div class="theme-tags"><span class="theme-tag">Diagnóstico</span></div><span class="tag">Diagnóstico • J Hand Surg Glob Online 2026 • Sinais de alerta — Túnel do carpo</span><span class="meta">Ebel et al. • Publicado online em 4 de dezembro de 2026 • Estudo retrospectivo multicêntrico • 804 pacientes por coorte após pareamento • DOI 10.1016/j.jhsg.2026.101232</span></div>
       <p class="meta article-citation">Preoperative Amyloidosis Red-Flag Diagnoses and Later Amyloidosis After Carpal Tunnel Release: A Multicenter Propensity-Matched and Cox Proportional Hazards Analysis — Grant Ebel, Aaron Lee, Ibrahim Mortada, Nasa Xu, Justin C. McCarty, Joanne Y. Zhou • Journal of Hand Surgery Global Online. Publicado online em 4 de dezembro de 2026. doi: 10.1016/j.jhsg.2026.101232</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar se diagnósticos de sinais de alerta (red flags) de amiloidose, presentes antes da cirurgia, se associam ao diagnóstico de amiloidose após a liberação do túnel do carpo.</p>
@@ -635,8 +710,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.jhsgo.org/article/S2589-5141(26)00287-2/fulltext" target="_blank" rel="noopener">Ler o artigo original — JHSGO</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/42033449/" target="_blank" rel="noopener">Características dos pacientes e diagnóstico da cardiomiopatia amiloide por transtirretina no Japão: análise basal do J-COSSA</a></h3><span class="tag">ATTR • JACC Asia 2026 • J-COSSA — Coorte japonesa</span><span class="meta">Endo et al. • JACC Asia. 2026 Aug;6(8 Pt 1):1553-1566 • 1.506 pacientes • 120 centros • DOI 10.1016/j.jacasi.2026.03.007 • PMID 42033449</span></div>
+    <article class="article" data-themes="attr diagnostico" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/42033449/" target="_blank" rel="noopener">Características dos pacientes e diagnóstico da cardiomiopatia amiloide por transtirretina no Japão: análise basal do J-COSSA</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Como a ATTR-CM se apresenta e é diagnosticada no Japão (J-COSSA)?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Diagnóstico</span></div><span class="tag">ATTR • JACC Asia 2026 • J-COSSA — Coorte japonesa</span><span class="meta">Endo et al. • JACC Asia. 2026 Aug;6(8 Pt 1):1553-1566 • 1.506 pacientes • 120 centros • DOI 10.1016/j.jacasi.2026.03.007 • PMID 42033449</span></div>
       <p class="meta article-citation">Patient Characteristics and Diagnosis of Transthyretin Amyloid Cardiomyopathy in Japan: Baseline Analysis of J-COSSA — Endo et al. • JACC Asia. 2026 Aug;6(8 Pt 1):1553-1566. doi: 10.1016/j.jacasi.2026.03.007. Epub 2026 Apr 25. PMID: 42033449. J-COSSA: Japan Cohort Study of Systemic Amyloidosis</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Descrever as características clínicas dos pacientes e o panorama diagnóstico da cardiomiopatia amiloide por transtirretina (ATTR-CM) no Japão, na análise basal do J-COSSA (Japan Cohort Study of Systemic Amyloidosis).</p>
@@ -647,8 +722,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/42033449/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43147156/" target="_blank" rel="noopener">Tratamento da amiloidose ATTR com vutrisirana ou patisirana, terapêuticos de RNAi redutores da transtirretina: análise agrupada sem eventos oculares ou outros eventos clínicos detectáveis devido à redução da vitamina A</a></h3><span class="tag">ATTR • Amyloid 2026 • Análise agrupada de segurança — Vitamina A</span><span class="meta">Blaner et al. • 7 de dezembro de 2026 • Análise agrupada • 5 estudos fase III • DOI 10.1080/13506129.2026.2771841 • PMID 43147156</span></div>
+    <article class="article" data-themes="attr tratamento" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43147156/" target="_blank" rel="noopener">Tratamento da amiloidose ATTR com vutrisirana ou patisirana, terapêuticos de RNAi redutores da transtirretina: análise agrupada sem eventos oculares ou outros eventos clínicos detectáveis devido à redução da vitamina A</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Silenciadores de TTR exigem cuidado com a vitamina A?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Tratamento</span></div><span class="tag">ATTR • Amyloid 2026 • Análise agrupada de segurança — Vitamina A</span><span class="meta">Blaner et al. • 7 de dezembro de 2026 • Análise agrupada • 5 estudos fase III • DOI 10.1080/13506129.2026.2771841 • PMID 43147156</span></div>
       <p class="meta article-citation">ATTR amyloidosis treatment with vutrisiran or patisiran, transthyretin-lowering RNAi therapeutics: pooled analysis with no detectable ocular or other clinical events due to vitamin a reduction — Blaner WS, Whelan C, González-Costello J, Wixner J, Maurer MS, Pulido JS, Sekijima Y, Berk JL, Obici L, et al. • Amyloid. 2026 Dec 7 (online ahead of print). doi: 10.1080/13506129.2026.2771841. PMID: 43147156</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar o risco potencial relacionado à redução da vitamina A sérica com os terapêuticos de RNA de interferência (RNAi) vutrisirana e patisirana, usados no tratamento da amiloidose por transtirretina (ATTR), uma vez que a transtirretina participa do transporte da vitamina A (retinol) no sangue.</p>
@@ -659,8 +734,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43147156/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/42663301/" target="_blank" rel="noopener">Eplontersena na cardiomiopatia amiloide por transtirretina — CARDIO-TTRansform</a></h3><span class="tag">ATTR • NEJM 2026 • CARDIO-TTRansform — Resultado negativo</span><span class="meta">Fontana et al. • 26 de novembro de 2026 • Ensaio fase 3 • 1.432 pacientes • DOI 10.1056/NEJMoa2608510 • PMID 42663301</span></div>
+    <article class="article" data-themes="attr tratamento" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/42663301/" target="_blank" rel="noopener">Eplontersena na cardiomiopatia amiloide por transtirretina — CARDIO-TTRansform</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Eplontersena reduz morte cardiovascular e eventos na ATTR-CM?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Tratamento</span></div><span class="tag">ATTR • NEJM 2026 • CARDIO-TTRansform — Resultado negativo</span><span class="meta">Fontana et al. • 26 de novembro de 2026 • Ensaio fase 3 • 1.432 pacientes • DOI 10.1056/NEJMoa2608510 • PMID 42663301</span></div>
       <p class="meta article-citation">Eplontersen for Transthyretin Amyloid Cardiomyopathy — Marianna Fontana et al. • N Engl J Med. 2026 Nov 26;395(21):2098-2109. doi: 10.1056/NEJMoa2608510. Epub 2026 Aug 28. PMID: 42663301</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar se a eplontersena, oligonucleotídeo antisense que reduz a produção hepática de transtirretina, reduz o risco do composto de morte cardiovascular e eventos cardiovasculares recorrentes em pacientes com cardiomiopatia amiloide por transtirretina (ATTR-CM).</p>
@@ -671,8 +746,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/42663301/" target="_blank" rel="noopener">Ler a fonte original — PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/42974684/" target="_blank" rel="noopener">Impacto de longo prazo da vutrisirana em pacientes com amiloidose por TTR com cardiomiopatia: resultados da extensão aberta do HELIOS-B até 48 meses</a></h3><span class="tag">ATTR • Circulation 2026 • HELIOS-B — Extensão aberta</span><span class="meta">Garcia-Pavia et al. • 3 de novembro de 2026 • Extensão aberta • Até 48 meses • DOI 10.1161/CIRCULATIONAHA.126.080735 • PMID 42974684</span></div>
+    <article class="article" data-themes="attr tratamento" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/42974684/" target="_blank" rel="noopener">Impacto de longo prazo da vutrisirana em pacientes com amiloidose por TTR com cardiomiopatia: resultados da extensão aberta do HELIOS-B até 48 meses</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Vutrisirana mantém benefício no longo prazo na ATTR-CM?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Tratamento</span></div><span class="tag">ATTR • Circulation 2026 • HELIOS-B — Extensão aberta</span><span class="meta">Garcia-Pavia et al. • 3 de novembro de 2026 • Extensão aberta • Até 48 meses • DOI 10.1161/CIRCULATIONAHA.126.080735 • PMID 42974684</span></div>
       <p class="meta article-citation">Long-Term Impact of Vutrisiran in Patients With TTR Amyloidosis With Cardiomyopathy: 1-Year Efficacy and Safety Outcomes From the HELIOS-B Open-Label Extension — Pablo Garcia-Pavia et al. • Circulation. 2026 Nov 3. doi: 10.1161/CIRCULATIONAHA.126.080735. PMID: 42974684</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar a eficácia e a segurança de longo prazo da vutrisirana em pacientes com amiloidose por transtirretina com cardiomiopatia (ATTR-CM), comparando quem manteve o tratamento desde o período duplo-cego do HELIOS-B com quem só iniciou a vutrisirana na extensão aberta, após receber placebo.</p>
@@ -695,8 +770,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.rarediseaseadvisor.com/news/disease-modifying-therapies-reduce-mortality-attr-cm/" target="_blank" rel="noopener">Ler a fonte original</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Estudo</span><h3><a href="https://academic.oup.com/ehjcimaging/advance-article/doi/10.1093/ehjci/jeag258/8869049?searchresult=1" target="_blank" rel="noopener">Débito de potência cardíaca na cardiomiopatia amiloide por transtirretina: associação com mortalidade por todas as causas</a></h3><span class="tag">ATTR • Eur Heart J Cardiovasc Imaging 2026 • Prognóstico</span><span class="meta">Meucci et al. • 3 de dezembro de 2026 • Coorte multicêntrica • 495 pacientes • DOI 10.1093/ehjci/jeag258 • PMID 43130462</span></div>
+    <article class="article" data-themes="attr imagem" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Estudo</span><h3><a href="https://academic.oup.com/ehjcimaging/advance-article/doi/10.1093/ehjci/jeag258/8869049?searchresult=1" target="_blank" rel="noopener">Débito de potência cardíaca na cardiomiopatia amiloide por transtirretina: associação com mortalidade por todas as causas</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Débito de potência cardíaca no eco prevê mortalidade na ATTR-CM?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Imagem</span></div><span class="tag">ATTR • Eur Heart J Cardiovasc Imaging 2026 • Prognóstico</span><span class="meta">Meucci et al. • 3 de dezembro de 2026 • Coorte multicêntrica • 495 pacientes • DOI 10.1093/ehjci/jeag258 • PMID 43130462</span></div>
       <p class="meta article-citation">Cardiac power output in transthyretin amyloid cardiomyopathy: association with all-cause mortality — MC Meucci, R Lillo, MV Regeer, D Laenens et al. • European Heart Journal - Cardiovascular Imaging, 2026</p>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar se o débito de potência cardíaca (cardiac power output — CPO), parâmetro ecocardiográfico de desempenho cardíaco que integra fluxo e pressão, se associa à mortalidade na ATTR-CM e se acrescenta valor prognóstico aos marcadores ecocardiográficos convencionais — algo ainda não explorado nessa doença.</p>
@@ -707,8 +782,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://academic.oup.com/ehjcimaging/advance-article/doi/10.1093/ehjci/jeag258/8869049?searchresult=1" target="_blank" rel="noopener">Ler o artigo original</a><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/43130462/" target="_blank" rel="noopener">Ver no PubMed — PMID 43130462</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Estudo</span><h3><a href="https://www.eurekalert.org/news-releases/1056301" target="_blank" rel="noopener">Vutrisiran na amiloidose por transtirretina com cardiomiopatia — HELIOS-B</a></h3><span class="tag">ATTR • NEJM 2025 • HELIOS-B</span><span class="meta">Ensaio fase 3 • 655 pacientes</span></div>
+    <article class="article" data-themes="attr tratamento" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Estudo</span><h3><a href="https://www.eurekalert.org/news-releases/1056301" target="_blank" rel="noopener">Vutrisiran na amiloidose por transtirretina com cardiomiopatia — HELIOS-B</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Vutrisiran melhora desfechos na ATTR com cardiomiopatia (HELIOS-B)?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Tratamento</span></div><span class="tag">ATTR • NEJM 2025 • HELIOS-B</span><span class="meta">Ensaio fase 3 • 655 pacientes</span></div>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Testar se o silenciador de RNA vutrisiran, que reduz a produção hepática de transtirretina, melhora desfechos em ATTR com cardiomiopatia, inclusive em quem já usava tafamidis.</p>
         <p><b>Métodos:</b> 655 pacientes com ATTR-CM (hereditária ou selvagem) randomizados para vutrisiran 25 mg subcutâneo a cada 12 semanas ou placebo, por até 36 meses; 40% já usavam tafamidis na entrada.</p>
@@ -718,8 +793,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.eurekalert.org/news-releases/1056301" target="_blank" rel="noopener">Ler o artigo original</a><a class="btn btn-ghost btn-small" href="https://www.healio.com/news/cardiology/20240830/vutrisiran-reduces-death-cv-events-in-attr-amyloidosis-with-cardiomyopathy" target="_blank" rel="noopener">Cobertura do ESC 2024</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Estudo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/38197816/" target="_blank" rel="noopener">Eficácia e segurança do acoramidis na cardiomiopatia amiloide por transtirretina</a></h3><span class="tag">ATTR • NEJM 2024 • ATTRibute-CM</span><span class="meta">Gillmore et al. • 632 pacientes</span></div>
+    <article class="article" data-themes="attr tratamento" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Estudo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/38197816/" target="_blank" rel="noopener">Eficácia e segurança do acoramidis na cardiomiopatia amiloide por transtirretina</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Acoramidis é eficaz e seguro na ATTR-CM?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Tratamento</span></div><span class="tag">ATTR • NEJM 2024 • ATTRibute-CM</span><span class="meta">Gillmore et al. • 632 pacientes</span></div>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Avaliar o acoramidis, estabilizador de alta afinidade que mimetiza a variante protetora T119M e estabiliza &gt;90% da TTR, em ATTR-CM.</p>
         <p><b>Métodos:</b> Fase 3, duplo-cego, 632 pacientes randomizados 2:1 para acoramidis 800 mg 2x/dia ou placebo por 30 meses. Desfecho primário hierárquico em 4 degraus: morte, hospitalização cardiovascular, variação do NT-proBNP e distância no teste de caminhada de 6 minutos.</p>
@@ -729,8 +804,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/38197816/" target="_blank" rel="noopener">Ler abstract original no PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Estudo</span><h3><a href="https://ascopost.com/articles/2025/07-july/updates-in-systemic-light-chain-amyloidosis/" target="_blank" rel="noopener">Daratumumabe + CyBorD na AL recém-diagnosticada — análise final do ANDROMEDA</a></h3><span class="tag">AL • ANDROMEDA — análise final</span><span class="meta">Seguimento mediano 61,4 meses • 388 pacientes</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Estudo</span><h3><a href="https://ascopost.com/articles/2025/07-july/updates-in-systemic-light-chain-amyloidosis/" target="_blank" rel="noopener">Daratumumabe + CyBorD na AL recém-diagnosticada — análise final do ANDROMEDA</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Daratumumabe + CyBorD mantém ganho no longo prazo na AL (ANDROMEDA)?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • ANDROMEDA — análise final</span><span class="meta">Seguimento mediano 61,4 meses • 388 pacientes</span></div>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Confirmar, no longo prazo, se acrescentar daratumumabe subcutâneo ao CyBorD melhora resposta hematológica, deterioração de órgão e sobrevida na AL.</p>
         <p><b>Métodos:</b> Fase 3 randomizado, AL recém-diagnosticada com doença mensurável e ≥1 órgão acometido, estágios cardíacos I a IIIA. CyBorD por 6 ciclos ± daratumumabe, seguido de daratumumabe a cada 4 semanas até 24 ciclos.</p>
@@ -740,8 +815,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://ascopost.com/articles/2025/07-july/updates-in-systemic-light-chain-amyloidosis/" target="_blank" rel="noopener">Ler o artigo original</a><a class="btn btn-ghost btn-small" href="http://www.fda.gov/drugs/cancer-approvals/fda-grants-traditional-approval-daratumumab-and-hyaluronidase-fihj-newly-diagnosed-light-chain" target="_blank" rel="noopener">Aprovação no FDA</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Revisão</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/38095141/" target="_blank" rel="noopener">Amiloidose AL: atualização 2024 em diagnóstico, prognóstico e tratamento</a></h3><span class="tag">AL • Am J Hematol 2024 • Revisão</span><span class="meta">Gertz MA • Atualização 2024</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Revisão</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/38095141/" target="_blank" rel="noopener">Amiloidose AL: atualização 2024 em diagnóstico, prognóstico e tratamento</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Qual é o estado da arte no diagnóstico e tratamento da AL?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • Am J Hematol 2024 • Revisão</span><span class="meta">Gertz MA • Atualização 2024</span></div>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Revisar o estado da arte da AL — do diagnóstico à estratificação de risco e ao tratamento.</p>
         <p><b>Métodos:</b> Revisão narrativa da literatura, incluindo critérios diagnósticos, estadiamento de Mayo e terapias atuais e em investigação.</p>
@@ -751,8 +826,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/38095141/" target="_blank" rel="noopener">Ler abstract original no PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="al">
-      <div class="article-head"><span class="featured-flag">Revisão</span><h3><a href="https://www.cardiologywiki.com/wiki/sources/lc-amyloidosis-nejm-2024/" target="_blank" rel="noopener">Amiloidose sistêmica de cadeia leve — revisão do NEJM</a></h3><span class="tag">AL • NEJM 2024 • Revisão</span><span class="meta">Sanchorawala V • N Engl J Med 2024;390:2295-307</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="al">
+      <div class="article-head"><span class="featured-flag">Revisão</span><h3><a href="https://www.cardiologywiki.com/wiki/sources/lc-amyloidosis-nejm-2024/" target="_blank" rel="noopener">Amiloidose sistêmica de cadeia leve — revisão do NEJM</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> O que a revisão do NEJM sintetiza sobre a AL sistêmica?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">AL • NEJM 2024 • Revisão</span><span class="meta">Sanchorawala V • N Engl J Med 2024;390:2295-307</span></div>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Sintetizar patogênese, estadiamento, tratamento e necessidades não atendidas da AL sistêmica.</p>
         <p><b>Métodos:</b> Revisão abrangente de quatro décadas de evolução terapêutica — do transplante de células-tronco aos inibidores de proteassoma e ao daratumumabe.</p>
@@ -762,8 +837,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://www.cardiologywiki.com/wiki/sources/lc-amyloidosis-nejm-2024/" target="_blank" rel="noopener">Ler o artigo original</a></div>
     </article>
 
-    <article class="article" data-cat="attr">
-      <div class="article-head"><span class="featured-flag">Revisão</span><h3><a href="https://academic.oup.com/eurheartjsupp/article/28/Supplement_5/v100/8513629?searchresult=1" target="_blank" rel="noopener">Terapia da amiloidose: estabilizadores e silenciadores da transtirretina</a></h3><span class="tag">ATTR • Eur Heart J Suppl • Revisão</span><span class="meta">Estabilizadores e silenciadores</span></div>
+    <article class="article" data-themes="attr tratamento" data-cat="attr">
+      <div class="article-head"><span class="featured-flag">Revisão</span><h3><a href="https://academic.oup.com/eurheartjsupp/article/28/Supplement_5/v100/8513629?searchresult=1" target="_blank" rel="noopener">Terapia da amiloidose: estabilizadores e silenciadores da transtirretina</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Estabilizar a TTR ou silenciar sua produção: qual estratégia?</p><div class="theme-tags"><span class="theme-tag">ATTR</span><span class="theme-tag">Tratamento</span></div><span class="tag">ATTR • Eur Heart J Suppl • Revisão</span><span class="meta">Estabilizadores e silenciadores</span></div>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Comparar as duas grandes estratégias contra a ATTR: estabilizar o tetrâmero da TTR ou silenciar sua produção no fígado.</p>
         <p><b>Métodos:</b> Revisão da evidência dos ensaios ATTR-ACT (tafamidis), ATTRibute-CM (acoramidis), APOLLO-B (patisiran) e HELIOS-B (vutrisiran).</p>
@@ -773,8 +848,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://academic.oup.com/eurheartjsupp/article/28/Supplement_5/v100/8513629?searchresult=1" target="_blank" rel="noopener">Ler o artigo original</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Revisão</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/41603599/" target="_blank" rel="noopener">Manifestações clínicas da amiloidose sistêmica: quais sinais são perdidos?</a></h3><span class="tag">Diagnóstico • Blood Adv 2026 • Red flags</span><span class="meta">Revisão de escopo • 117 estudos</span></div>
+    <article class="article" data-themes="diagnostico" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Revisão</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/41603599/" target="_blank" rel="noopener">Manifestações clínicas da amiloidose sistêmica: quais sinais são perdidos?</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Quais sinais precoces da amiloidose são mais perdidos?</p><div class="theme-tags"><span class="theme-tag">Diagnóstico</span></div><span class="tag">Diagnóstico • Blood Adv 2026 • Red flags</span><span class="meta">Revisão de escopo • 117 estudos</span></div>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Mapear os sinais precoces e mais frequentemente negligenciados da AL e da ATTR, por subtipo.</p>
         <p><b>Métodos:</b> Revisão de escopo (PRISMA-ScR) de 117 estudos, feita durante a elaboração da diretriz de diagnóstico da American Society of Hematology.</p>
@@ -784,8 +859,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <div class="article-links"><a class="btn btn-ghost btn-small" href="https://pubmed.ncbi.nlm.nih.gov/41603599/" target="_blank" rel="noopener">Ler abstract original no PubMed</a></div>
     </article>
 
-    <article class="article" data-cat="diag">
-      <div class="article-head"><span class="featured-flag">Consenso</span><h3><a href="https://www.htct.com.br/pt-download-pdf-S2531137926002294" target="_blank" rel="noopener">Recomendações brasileiras de consenso para diagnóstico e tratamento da AL</a></h3><span class="tag">Brasil • Hematol Transfus Cell Ther 2026</span><span class="meta">Consenso brasileiro • AL</span></div>
+    <article class="article" data-themes="al tratamento" data-cat="diag">
+      <div class="article-head"><span class="featured-flag">Consenso</span><h3><a href="https://www.htct.com.br/pt-download-pdf-S2531137926002294" target="_blank" rel="noopener">Recomendações brasileiras de consenso para diagnóstico e tratamento da AL</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> O que o consenso brasileiro recomenda para a AL?</p><div class="theme-tags"><span class="theme-tag">AL</span><span class="theme-tag">Tratamento</span></div><span class="tag">Brasil • Hematol Transfus Cell Ther 2026</span><span class="meta">Consenso brasileiro • AL</span></div>
       <div class="abstract"><h4>Resumo — abstract em português</h4>
         <p><b>Objetivo:</b> Criar a primeira recomendação nacional para AL, adaptada à realidade brasileira de acesso a biópsia, biomarcadores e tratamento.</p>
         <p><b>Métodos:</b> Reunião estruturada de especialistas em maio/2025, precedida de levantamento em 96 instituições brasileiras (50 privadas e 46 públicas).</p>
@@ -905,6 +980,15 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
     </div>
   </div></section>
 
+  <section id="acompanhe"><div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Redes sociais</div><h2>Acompanhe</h2><p>Conteúdo educativo sobre amiloidose cardíaca também nas redes do Dr. Glauberson.</p></div>
+    <div class="acompanhe">
+      <a href="https://www.instagram.com/dr.glaubersoncardoso/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram<small>@dr.glaubersoncardoso</small></span></a>
+      <a href="https://www.facebook.com/profile.php?id=61583024740014" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.4.3-.7.5-.7z"/></svg><span>Facebook<small>Cardiologia e Amiloidose</small></span></a>
+      <a href="https://www.linkedin.com/in/glauberson-cardoso-vieira-4243b6336/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg><span>LinkedIn<small>Glauberson Cardoso Vieira</small></span></a>
+    </div>
+  </div></section>
+
   <section id="instalar"><div class="wrap">
     <div class="sec-head"><div class="eyebrow">No seu celular</div><h2>Instale o app na tela inicial</h2><p>Sem baixar nada de loja: em segundos, o Amiloidose vira um ícone na tela do seu celular, no Android ou no iPhone, e abre em tela cheia como um aplicativo.</p></div>
     <div class="install-grid">
@@ -989,6 +1073,46 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
     },{rootMargin:'-30% 0px -55% 0px'});
     document.querySelectorAll('main [id]').forEach(function(el){ io.observe(el); });
   }
+})();
+</script>
+<script>
+(function(){
+  var norm=function(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
+  var input=document.getElementById('busca-artigos');
+  var chips=[].slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var cards=[].slice.call(document.querySelectorAll('#artigos article[data-themes]'));
+  var count=document.getElementById('filtro-count');
+  var tema='todos';
+  function aplicar(){
+    var q=norm(input?input.value:''); var vis=0;
+    cards.forEach(function(c){
+      var okTema=(tema==='todos')||((' '+(c.getAttribute('data-themes')||'')+' ').indexOf(' '+tema+' ')>=0);
+      var okBusca=!q||norm(c.textContent).indexOf(q)>=0;
+      var show=okTema&&okBusca; c.hidden=!show; if(show)vis++;
+    });
+    if(count)count.textContent=vis===0?'Nenhum artigo encontrado para esse filtro.':(vis+' artigo'+(vis===1?'':'s')+' em exibição.');
+  }
+  if(input)input.addEventListener('input',aplicar);
+  chips.forEach(function(ch){ch.addEventListener('click',function(){
+    tema=ch.getAttribute('data-filter');
+    chips.forEach(function(o){o.setAttribute('aria-pressed',o===ch?'true':'false');});
+    aplicar();
+  });});
+  aplicar();
+  var links=[].slice.call(document.querySelectorAll('.trilha a[data-step]'));
+  var bar=document.getElementById('trilha-bar');
+  var done=[];
+  try{done=JSON.parse(localStorage.getItem('trilha-amiloidose')||'[]');}catch(e){}
+  function pintar(){
+    links.forEach(function(a){a.classList.toggle('done',done.indexOf(a.getAttribute('data-step'))>=0);});
+    if(bar)bar.style.width=(links.length?Math.round(done.length/links.length*100):0)+'%';
+  }
+  links.forEach(function(a){a.addEventListener('click',function(){
+    var s=a.getAttribute('data-step');
+    if(done.indexOf(s)<0){done.push(s);try{localStorage.setItem('trilha-amiloidose',JSON.stringify(done));}catch(e){}}
+    pintar();
+  });});
+  pintar();
 })();
 </script>
 </body>
