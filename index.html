@@ -498,13 +498,6 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       <p class="authorial-legal">Conteúdo informativo e educacional, de autoria de Glauberson Cardoso Vieira — MÉDICO — CRM-MG 30.939 · Cardiologia RQE 7.753 · Medicina Intensiva RQE 32.723. Não substitui consulta, avaliação individual ou a leitura da diretriz na íntegra. Em caso de sintomas graves, procure atendimento de emergência. O resumo acima é síntese própria; o artigo original pertence aos autores e à editora, com link para a fonte.</p>
     </article>
 
-    <div class="filters" role="group" aria-label="Filtrar artigos">
-      <button class="chip" data-filter="all" aria-pressed="true">Todos</button>
-      <button class="chip" data-filter="attr" aria-pressed="false">ATTR</button>
-      <button class="chip" data-filter="al" aria-pressed="false">AL</button>
-      <button class="chip" data-filter="diag" aria-pressed="false">Diagnóstico e diretrizes</button>
-    </div>
-
     <article class="article" id="artigo-destaque-1" data-themes="diagnostico" data-cat="diag">
       <div class="article-head"><span class="featured-flag">Novo</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43193140/" target="_blank" rel="noopener">Eventos musculoesqueléticos e risco de amiloidose incidente na população geral</a></h3><p class="gancho"><span>Pergunta que o estudo responde:</span> Túnel do carpo, estenose espinhal e outros eventos musculoesqueléticos antecipam o risco de amiloidose?</p><div class="theme-tags"><span class="theme-tag">Diagnóstico</span></div><span class="tag">Amiloidose • Eur J Prev Cardiol 2026 • Eventos musculoesqueléticos — Risco e identificação precoce</span><span class="meta">Rønborg SN, Greve AM, Christoffersen M et al. • 15 de dezembro de 2026 • Eur J Prev Cardiol 2026 • DOI 10.1093/eurjpc/zwag612 • PMID 43193140</span></div>
       <p class="meta article-citation">Musculoskeletal events and risk of incident amyloidosis in the general population — Rønborg SN, Greve AM, Christoffersen M et al. • European Journal of Preventive Cardiology. 15 de dezembro de 2026. doi: 10.1093/eurjpc/zwag612. PMID: 43193140</p>
@@ -1041,40 +1034,6 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
   </div>
 </nav>
 
-<script>
-(function(){
-  // Filtro de artigos por categoria
-  var chips=document.querySelectorAll('.chip');
-  var articles=document.querySelectorAll('.article');
-  chips.forEach(function(chip){
-    chip.addEventListener('click',function(){
-      chips.forEach(function(c){c.setAttribute('aria-pressed','false')});
-      chip.setAttribute('aria-pressed','true');
-      var f=chip.getAttribute('data-filter');
-      articles.forEach(function(a){
-        if(f==='all'||a.getAttribute('data-cat')===f){a.classList.remove('hidden')}else{a.classList.add('hidden')}
-      });
-    });
-  });
-
-  // Aba ativa na barra inferior conforme a seção visível
-  var map={inicio:'inicio','o-que-e':'inicio',sinais:'inicio',diagnostico:'inicio',tratamento:'inicio',artigos:'artigos','diretriz-isa-2026':'artigos',calculadora:'artigos',referencias:'artigos',medicos:'medicos',pacientes:'pacientes',contato:'contato',instalar:'contato'};
-  var tabs=document.querySelectorAll('.tabbar a');
-  function setActive(id){
-    var t=map[id]||'inicio';
-    tabs.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-tab')===t)});
-  }
-  if('IntersectionObserver' in window){
-    var seen={};
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ setActive(e.target.id); }
-      });
-    },{rootMargin:'-30% 0px -55% 0px'});
-    document.querySelectorAll('main [id]').forEach(function(el){ io.observe(el); });
-  }
-})();
-</script>
 <script>
 (function(){
   var norm=function(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
