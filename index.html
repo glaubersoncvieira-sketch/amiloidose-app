@@ -312,6 +312,26 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
 .acompanhe svg{width:26px;height:26px;flex:0 0 26px;color:var(--teal)}
 .acompanhe small{display:block;color:var(--muted);font-weight:400}
 [hidden]{display:none!important}
+
+/* ---------- Caixa de perguntas e newsletter (17/12/2026) ---------- */
+.form-card{border-top:5px solid var(--teal)}
+.form-grid{display:grid;gap:14px;margin-top:16px}
+.form-grid label{font-weight:700;font-size:15px;display:grid;gap:6px;color:var(--ink)}
+.form-grid label small{font-weight:500;color:var(--muted)}
+.form-grid input[type=text],.form-grid input[type=email],.form-grid select,.form-grid textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+.form-grid textarea{min-height:120px;resize:vertical}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:3px solid var(--teal-soft);border-color:var(--teal)}
+.consent{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:500!important;font-size:14.5px!important;line-height:1.5;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.consent input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--teal)}
+.form-note{font-size:14px;color:var(--muted);margin:0}
+.form-alert{background:var(--amber-bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--ink)}
+.form-alert p{margin:0;color:var(--ink)}
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.faq-list{display:grid;gap:12px;margin-top:18px}
+.faq-list details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.faq-list summary{font-weight:800;cursor:pointer;color:var(--ink)}
+.faq-list details p{color:var(--muted);margin:10px 0 0}
+.form-status{font-size:14.5px;font-weight:700;color:var(--teal);min-height:1.4em;margin:0}
 </style>
 </head>
 <body>
@@ -985,6 +1005,79 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
     </div>
   </div></section>
 
+
+  <section id="perguntas"><div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Pergunte ao Dr. Glauberson</div><h2>Caixa de perguntas</h2><p>Envie uma dúvida geral sobre amiloidose. As perguntas selecionadas são respondidas de forma pública e anonimizada nesta página, após revisão do Dr. Glauberson — nada é publicado automaticamente.</p></div>
+    <div class="card form-card">
+      <div class="form-alert"><p><strong>Conteúdo educacional, não é consulta nem diagnóstico.</strong> Não envie dados de saúde identificáveis, exames, CPF ou documentos. Caso concreto precisa de avaliação em consulta: em Belo Horizonte e região, Clínica Naicce, WhatsApp <a href="https://wa.me/553132867976" target="_blank" rel="noopener">(31) 3286-7976</a>; fora de Belo Horizonte, atendimento on-line a combinar pelo WhatsApp pessoal <a href="https://wa.me/5531992963495" target="_blank" rel="noopener">(31) 99296-3495</a>.</p></div>
+      <form id="form-perguntas" class="form-grid" novalidate>
+        <label>Seu nome <small>(opcional — não será publicado)</small>
+          <input type="text" name="nome" autocomplete="name" maxlength="120">
+        </label>
+        <label>Seu e-mail <small>(opcional — só para avisar quando a resposta for publicada)</small>
+          <input type="email" name="email" autocomplete="email" maxlength="160">
+        </label>
+        <label>Você é
+          <select name="perfil" required>
+            <option value="">Selecione</option>
+            <option value="Médico(a)">Médico(a)</option>
+            <option value="Paciente">Paciente</option>
+            <option value="Familiar">Familiar</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </label>
+        <label>Sua pergunta
+          <textarea name="pergunta" required maxlength="2000" placeholder="Escreva sua dúvida geral sobre amiloidose, sem dados pessoais ou de saúde identificáveis."></textarea>
+        </label>
+        <label class="hp-field" aria-hidden="true">Não preencha este campo
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consentimento" required>
+          <span>Autorizo o uso da minha pergunta para resposta pública de forma anonimizada, sem meu nome nem dados identificáveis, e o tratamento dos dados que eu enviar para essa finalidade, nos termos da LGPD e do <a href="#privacidade">aviso de privacidade</a> desta página. Posso revogar este consentimento a qualquer momento pelo canal de contato da página.</span>
+        </label>
+        <button class="btn btn-clinic" type="submit">Enviar pergunta</button>
+        <p class="form-note">Ao enviar, seu aplicativo de e-mail se abre com a pergunta já preenchida, endereçada ao Dr. Glauberson — basta confirmar o envio. Nenhum dado é coletado por esta página antes disso.</p>
+        <p class="form-status" id="status-perguntas" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="faq-list" aria-label="Perguntas frequentes">
+      <details>
+        <summary>Túnel do carpo nos dois lados pode ser sinal de amiloidose?</summary>
+        <p>Pode ser um sinal de alerta, principalmente quando aparece anos antes de sintomas do coração e vem acompanhado de outros sinais, como coração espessado, falta de ar ou pressão que cai ao levantar. Sozinho, ele tem muitas causas — o conjunto é que deve motivar investigação. <em>Pergunta frequente, sem identificação de quem perguntou.</em></p>
+      </details>
+      <details>
+        <summary>Como se confirma o diagnóstico de amiloidose cardíaca?</summary>
+        <p>Com a combinação de exames de imagem do coração, exames de sangue e urina para afastar a forma AL (cadeias leves e imunofixação) e, quando indicado, cintilografia cardíaca e teste genético do gene TTR. A ordem dos exames importa para não confundir os tipos da doença. <em>Pergunta frequente, sem identificação de quem perguntou.</em></p>
+      </details>
+      <details>
+        <summary>O tratamento reverte a amiloidose já instalada?</summary>
+        <p>Os tratamentos atuais freiam a progressão da doença; por isso o diagnóstico precoce faz tanta diferença. Quanto mais cedo o tratamento começa, maior o benefício esperado. <em>Pergunta frequente, sem identificação de quem perguntou.</em></p>
+      </details>
+    </div>
+  </div></section>
+
+  <section id="newsletter"><div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Artigos novos no seu e-mail</div><h2>Newsletter de amiloidose</h2><p>Receba por e-mail os artigos novos sobre amiloidose resumidos em português — título, link da fonte e resumo breve do que se trata. Gratuita, sem spam, e você cancela quando quiser.</p></div>
+    <div class="card form-card">
+      <form id="form-newsletter" class="form-grid" novalidate>
+        <label>Seu e-mail
+          <input type="email" name="email" autocomplete="email" required maxlength="160" placeholder="voce@exemplo.com">
+        </label>
+        <label class="hp-field" aria-hidden="true">Não preencha este campo
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consentimento" required>
+          <span>Autorizo o envio da newsletter de amiloidose para o meu e-mail e o tratamento desse dado apenas para essa finalidade, nos termos da LGPD e do <a href="#privacidade">aviso de privacidade</a> desta página. Posso cancelar a inscrição e revogar este consentimento a qualquer momento, pelo link de descadastro de cada e-mail ou pelo canal de contato da página.</span>
+        </label>
+        <button class="btn btn-clinic" type="submit">Inscrever-se gratuitamente</button>
+        <p class="form-note">Ao se inscrever, seu aplicativo de e-mail se abre com a inscrição já preenchida, endereçada ao Dr. Glauberson — basta confirmar o envio para entrar na lista.</p>
+        <p class="form-status" id="status-newsletter" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div></section>
+
   <section id="acompanhe"><div class="wrap">
     <div class="sec-head"><div class="eyebrow">Redes sociais</div><h2>Acompanhe</h2><p>Conteúdo educativo sobre amiloidose cardíaca também nas redes do Dr. Glauberson.</p></div>
     <div class="acompanhe">
@@ -1030,8 +1123,11 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
     <p>A mensagem pelo WhatsApp é um contato inicial, para informação geral — não é consulta, diagnóstico ou prescrição. A teleconsulta, quando indicada, é realizada com agendamento, consentimento específico e registro em prontuário, nos termos da Resolução CFM nº 2.314/2022. Na discussão de casos entre médicos, compartilhe inicialmente apenas dados anonimizados; dados identificáveis, somente após a definição da finalidade e do canal adequado.</p>
     <h3>Direitos autorais</h3>
     <p>Os artigos citados pertencem aos seus autores e editoras. Os resumos desta página são sínteses próprias, com referência e link para a fonte original, e nenhum resumo substitui a leitura do trabalho completo. Figuras, tabelas e textos integrais de terceiros não são reproduzidos sem licença. Titulares de direitos podem solicitar correção ou remoção de conteúdo pelo canal de contato desta página.</p>
-    <h3>Privacidade</h3>
-    <p>Esta página não usa cookies de publicidade nem pixels de rastreamento. Para saber quantas pessoas visitam a página, ela usa o GoatCounter, um contador de visitas sem cookies e sem identificar a pessoa: são registrados apenas dados agregados de acesso, como página visitada, origem do acesso e tipo de aparelho. Os hospedeiros e os links externos (como GitHub, Netlify e WhatsApp/Meta) podem registrar dados técnicos de acesso, conforme as políticas de cada serviço. Os dados enviados voluntariamente pelo WhatsApp são usados para responder, agendar ou, quando aplicável, para a tutela da saúde e o registro em prontuário, nos termos da LGPD. Não envie dados de saúde identificáveis antes de receber orientação. Para exercer os direitos do titular previstos na LGPD — confirmação, acesso, correção e eliminação, nos limites legais —, use o canal de contato desta página.</p>
+    <h3 id="privacidade">Privacidade</h3>
+    <p>Esta página não usa cookies de publicidade nem pixels de rastreamento. Para saber quantas pessoas visitam a página, ela usa o GoatCounter, um contador de visitas sem cookies e sem identificar a pessoa: são registrados apenas dados agregados de acesso, como página visitada, origem do acesso e tipo de aparelho. Os hospedeiros e os links externos (como GitHub, Netlify e WhatsApp/Meta) podem registrar dados técnicos de acesso, conforme as políticas de cada serviço.</p>
+    <p><strong>Caixa de perguntas:</strong> ao enviar uma pergunta, são tratados apenas os dados que você preencher — a pergunta, o perfil (médico, paciente ou familiar) e, se você quiser informar, nome e e-mail para aviso da resposta. A finalidade é responder à dúvida e, com o seu consentimento expresso no formulário, publicar a resposta de forma anonimizada, sem nome nem dados identificáveis. Não envie dados de saúde identificáveis, exames, CPF ou documentos pela caixa de perguntas.</p>
+    <p><strong>Newsletter:</strong> ao se inscrever, o seu e-mail é tratado apenas para o envio da newsletter de amiloidose, com base no consentimento expresso marcado no formulário. Você pode cancelar a inscrição a qualquer momento pelo link de descadastro de cada e-mail ou pelo canal de contato desta página, e o e-mail é então eliminado da lista.</p>
+    <p>Os dados da caixa de perguntas e da newsletter são mantidos somente pelo tempo necessário à finalidade para a qual foram coletados, não são vendidos nem compartilhados para publicidade e são tratados nos termos da Lei Geral de Proteção de Dados (LGPD). Os dados enviados voluntariamente pelo WhatsApp são usados para responder, agendar ou, quando aplicável, para a tutela da saúde e o registro em prontuário, também nos termos da LGPD; não envie dados de saúde identificáveis antes de receber orientação. Para exercer os direitos do titular previstos na LGPD — confirmação da existência de tratamento, acesso, correção, eliminação e revogação do consentimento, nos limites legais —, use o canal de contato desta página (WhatsApp pessoal (31) 99296-3495).</p>
   </div>
   <p>Fontes: BMJ Open Quality, Neurology, ASH 2026, Amyloid, Journal of Clinical Oncology, NEJM, American Journal of Hematology, International Journal of Cardiology, European Heart Journal - Cardiovascular Imaging, European Heart Journal Supplements, Blood Advances, Hematology Transfusion and Cell Therapy, ACC, FDA e PubMed — links ao longo da página. Conteúdo até 16 de dezembro de 2026.</p>
 </div></footer>
@@ -1049,7 +1145,7 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
 <script>
 (function(){
   // Aba ativa na barra inferior conforme a seção visível
-  var map={inicio:'inicio','o-que-e':'inicio',sinais:'inicio',diagnostico:'inicio',tratamento:'inicio',artigos:'artigos','diretriz-isa-2026':'artigos',calculadora:'artigos',referencias:'artigos',medicos:'medicos',pacientes:'pacientes',contato:'contato',instalar:'contato'};
+  var map={inicio:'inicio','o-que-e':'inicio',sinais:'inicio',diagnostico:'inicio',tratamento:'inicio',artigos:'artigos','diretriz-isa-2026':'artigos',calculadora:'artigos',referencias:'artigos',medicos:'medicos',pacientes:'pacientes',contato:'contato',perguntas:'contato',newsletter:'contato',acompanhe:'contato',instalar:'contato'};
   var tabs=document.querySelectorAll('.tabbar a');
   function setActive(id){
     var t=map[id]||'inicio';
@@ -1104,6 +1200,64 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
     pintar();
   });});
   pintar();
+})();
+</script>
+
+<script>
+(function(){
+  var DESTINO='glaubersoncvieira@gmail.com';
+  function mailto(assunto,corpo){
+    return 'mailto:'+DESTINO+'?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
+  }
+  window.__amiloidoseMailto=mailto;
+  function ligar(idForm,idStatus,montar){
+    var form=document.getElementById(idForm);
+    if(!form)return;
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var status=document.getElementById(idStatus);
+      var dados={};
+      new FormData(form).forEach(function(v,k){dados[k]=String(v).trim();});
+      if(dados.website){ if(status)status.textContent='Envio registrado. Obrigado!'; form.reset(); return; }
+      var erro=montar.validar(dados);
+      if(erro){ if(status)status.textContent=erro; return; }
+      var url=mailto(montar.assunto(dados),montar.corpo(dados));
+      if(status)status.textContent='Abrindo seu aplicativo de e-mail com tudo preenchido — confirme o envio para concluir.';
+      window.location.href=url;
+    });
+  }
+  ligar('form-perguntas','status-perguntas',{
+    validar:function(d){
+      if(!d.pergunta)return 'Escreva sua pergunta antes de enviar.';
+      if(!d.perfil)return 'Selecione se você é médico(a), paciente ou familiar.';
+      if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return 'Confira o e-mail informado ou deixe o campo vazio.';
+      if(!d.consentimento)return 'Marque a autorização (LGPD) para enviar a pergunta.';
+      return '';
+    },
+    assunto:function(d){return 'Pergunta pelo site de amiloidose ('+d.perfil+')';},
+    corpo:function(d){
+      var linhas=['Pergunta enviada pela caixa de perguntas do site amiloidosecardiaca.com.br','',
+        'Perfil: '+d.perfil];
+      if(d.nome)linhas.push('Nome (não publicar): '+d.nome);
+      if(d.email)linhas.push('E-mail para aviso da resposta: '+d.email);
+      linhas.push('','Pergunta:',d.pergunta,'',
+        'Consentimento LGPD: autorizado o uso da pergunta para resposta pública anonimizada, sem nome nem dados identificáveis.');
+      return linhas.join('\n');
+    }
+  });
+  ligar('form-newsletter','status-newsletter',{
+    validar:function(d){
+      if(!d.email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return 'Informe um e-mail válido para se inscrever.';
+      if(!d.consentimento)return 'Marque a autorização (LGPD) para se inscrever.';
+      return '';
+    },
+    assunto:function(){return 'Inscrição na newsletter de amiloidose';},
+    corpo:function(d){
+      return ['Quero me inscrever na newsletter gratuita de amiloidose.','',
+        'E-mail: '+d.email,'',
+        'Consentimento LGPD: autorizado o envio da newsletter e o tratamento do meu e-mail apenas para essa finalidade. Posso cancelar a qualquer momento.'].join('\n');
+    }
+  });
 })();
 </script>
 <script data-goatcounter="https://amiloidosecardiaca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
