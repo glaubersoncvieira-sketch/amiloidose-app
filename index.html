@@ -1058,22 +1058,16 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
   </div></section>
 
   <section id="newsletter"><div class="wrap">
-    <div class="sec-head"><div class="eyebrow">Artigos novos no seu e-mail</div><h2>Newsletter de amiloidose</h2><p>Receba por e-mail os artigos novos sobre amiloidose resumidos em português — título, link da fonte e resumo breve do que se trata. Gratuita, sem spam, e você cancela quando quiser.</p></div>
+    <div class="sec-head"><div class="eyebrow">Artigos novos no seu e-mail</div><h2>Newsletter de amiloidose</h2><p>Receba por e-mail os artigos novos sobre amiloidose resumidos em português — título, link da fonte e resumo breve do que se trata. A inscrição é feita na página da newsletter “Amiloidose Cardíaca — Dr. Glauberson Cardoso Vieira”, no Substack: gratuita, e você cancela quando quiser. O seu e-mail é tratado conforme a LGPD e a política de privacidade da plataforma.</p></div>
     <div class="card form-card">
-      <form id="form-newsletter" class="form-grid" novalidate>
-        <label>Seu e-mail
-          <input type="email" name="email" autocomplete="email" required maxlength="160" placeholder="voce@exemplo.com">
-        </label>
-        <label class="hp-field" aria-hidden="true">Não preencha este campo
-          <input type="text" name="website" tabindex="-1" autocomplete="off">
-        </label>
+      <form id="form-newsletter" class="form-grid" action="https://amiloidosecardiaca.substack.com/subscribe" method="get" target="_blank" rel="noopener">
         <label class="consent">
-          <input type="checkbox" name="consentimento" required>
-          <span>Autorizo o envio da newsletter de amiloidose para o meu e-mail e o tratamento desse dado apenas para essa finalidade, nos termos da LGPD e do <a href="#privacidade">aviso de privacidade</a> desta página. Posso cancelar a inscrição e revogar este consentimento a qualquer momento, pelo link de descadastro de cada e-mail ou pelo canal de contato da página.</span>
+          <input type="checkbox" required>
+          <span>Autorizo o envio da newsletter “Amiloidose Cardíaca — Dr. Glauberson Cardoso Vieira”, operada no Substack, para o meu e-mail e o tratamento desse dado apenas para essa finalidade, nos termos da LGPD, do <a href="#privacidade">aviso de privacidade</a> desta página e da <a href="https://substack.com/privacy" target="_blank" rel="noopener">política de privacidade do Substack</a>. Posso cancelar a inscrição e revogar este consentimento a qualquer momento, pelo link de descadastro de cada e-mail ou pelo canal de contato da página.</span>
         </label>
-        <button class="btn btn-clinic" type="submit">Inscrever-se gratuitamente</button>
-        <p class="form-note">Ao se inscrever, seu aplicativo de e-mail se abre com a inscrição já preenchida, endereçada ao Dr. Glauberson — basta confirmar o envio para entrar na lista.</p>
-        <p class="form-status" id="status-newsletter" role="status" aria-live="polite"></p>
+        <button class="btn btn-clinic" id="btn-newsletter" type="submit" disabled aria-describedby="status-newsletter">Inscrever-se gratuitamente no Substack</button>
+        <p class="form-note">Ao tocar no botão, você vai para a página de inscrição da newsletter no Substack e informa o seu e-mail lá. A inscrição é gratuita e você cancela quando quiser.</p>
+        <p class="form-status" id="status-newsletter" role="status" aria-live="polite">Marque a autorização (LGPD) para liberar a inscrição.</p>
       </form>
     </div>
   </div></section>
@@ -1124,10 +1118,10 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
     <h3>Direitos autorais</h3>
     <p>Os artigos citados pertencem aos seus autores e editoras. Os resumos desta página são sínteses próprias, com referência e link para a fonte original, e nenhum resumo substitui a leitura do trabalho completo. Figuras, tabelas e textos integrais de terceiros não são reproduzidos sem licença. Titulares de direitos podem solicitar correção ou remoção de conteúdo pelo canal de contato desta página.</p>
     <h3 id="privacidade">Privacidade</h3>
-    <p>Esta página não usa cookies de publicidade nem pixels de rastreamento. Para saber quantas pessoas visitam a página, ela usa o GoatCounter, um contador de visitas sem cookies e sem identificar a pessoa: são registrados apenas dados agregados de acesso, como página visitada, origem do acesso e tipo de aparelho. Os hospedeiros e os links externos (como GitHub, Netlify e WhatsApp/Meta) podem registrar dados técnicos de acesso, conforme as políticas de cada serviço.</p>
+    <p>Esta página não usa cookies de publicidade nem pixels de rastreamento. Para saber quantas pessoas visitam a página, ela usa o GoatCounter, um contador de visitas sem cookies e sem identificar a pessoa: são registrados apenas dados agregados de acesso, como página visitada, origem do acesso e tipo de aparelho. Os hospedeiros e os links externos (como GitHub, Netlify, WhatsApp/Meta e Substack) podem registrar dados técnicos de acesso, conforme as políticas de cada serviço.</p>
     <p><strong>Caixa de perguntas:</strong> ao enviar uma pergunta, são tratados apenas os dados que você preencher — a pergunta, o perfil (médico, paciente ou familiar) e, se você quiser informar, nome e e-mail para aviso da resposta. A finalidade é responder à dúvida e, com o seu consentimento expresso no formulário, publicar a resposta de forma anonimizada, sem nome nem dados identificáveis. Não envie dados de saúde identificáveis, exames, CPF ou documentos pela caixa de perguntas.</p>
-    <p><strong>Newsletter:</strong> ao se inscrever, o seu e-mail é tratado apenas para o envio da newsletter de amiloidose, com base no consentimento expresso marcado no formulário. Você pode cancelar a inscrição a qualquer momento pelo link de descadastro de cada e-mail ou pelo canal de contato desta página, e o e-mail é então eliminado da lista.</p>
-    <p>Os dados da caixa de perguntas e da newsletter são mantidos somente pelo tempo necessário à finalidade para a qual foram coletados, não são vendidos nem compartilhados para publicidade e são tratados nos termos da Lei Geral de Proteção de Dados (LGPD). Os dados enviados voluntariamente pelo WhatsApp são usados para responder, agendar ou, quando aplicável, para a tutela da saúde e o registro em prontuário, também nos termos da LGPD; não envie dados de saúde identificáveis antes de receber orientação. Para exercer os direitos do titular previstos na LGPD — confirmação da existência de tratamento, acesso, correção, eliminação e revogação do consentimento, nos limites legais —, use o canal de contato desta página (WhatsApp pessoal (31) 99296-3495).</p>
+    <p><strong>Newsletter:</strong> a newsletter “Amiloidose Cardíaca — Dr. Glauberson Cardoso Vieira” é operada no Substack, plataforma externa que atua como operadora no envio dos e-mails e na gestão das inscrições. Ao se inscrever na página da newsletter, o seu e-mail é tratado apenas para o envio da newsletter de amiloidose, com base no consentimento expresso marcado no formulário desta página e confirmado na inscrição, nos termos da LGPD e da <a href="https://substack.com/privacy" target="_blank" rel="noopener">política de privacidade do Substack</a>. Você pode cancelar a inscrição a qualquer momento pelo link de descadastro de cada e-mail ou pelo canal de contato desta página.</p>
+    <p>Os dados da caixa de perguntas são mantidos somente pelo tempo necessário à finalidade para a qual foram coletados; o e-mail da newsletter é mantido no Substack enquanto a inscrição estiver ativa e pode ser eliminado com o cancelamento da inscrição e a revogação do consentimento, nos limites legais e da política da plataforma. Esses dados não são vendidos nem compartilhados para publicidade pelo responsável desta página e são tratados nos termos da Lei Geral de Proteção de Dados (LGPD). Os dados enviados voluntariamente pelo WhatsApp são usados para responder, agendar ou, quando aplicável, para a tutela da saúde e o registro em prontuário, também nos termos da LGPD; não envie dados de saúde identificáveis antes de receber orientação. Para exercer os direitos do titular previstos na LGPD — confirmação da existência de tratamento, acesso, correção, eliminação e revogação do consentimento, nos limites legais —, use o canal de contato desta página (WhatsApp pessoal (31) 99296-3495).</p>
   </div>
   <p>Fontes: BMJ Open Quality, Neurology, ASH 2026, Amyloid, Journal of Clinical Oncology, NEJM, American Journal of Hematology, International Journal of Cardiology, European Heart Journal - Cardiovascular Imaging, European Heart Journal Supplements, Blood Advances, Hematology Transfusion and Cell Therapy, ACC, FDA e PubMed — links ao longo da página. Conteúdo até 16 de dezembro de 2026.</p>
 </div></footer>
@@ -1245,19 +1239,25 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
       return linhas.join('\n');
     }
   });
-  ligar('form-newsletter','status-newsletter',{
-    validar:function(d){
-      if(!d.email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return 'Informe um e-mail válido para se inscrever.';
-      if(!d.consentimento)return 'Marque a autorização (LGPD) para se inscrever.';
-      return '';
-    },
-    assunto:function(){return 'Inscrição na newsletter de amiloidose';},
-    corpo:function(d){
-      return ['Quero me inscrever na newsletter gratuita de amiloidose.','',
-        'E-mail: '+d.email,'',
-        'Consentimento LGPD: autorizado o envio da newsletter e o tratamento do meu e-mail apenas para essa finalidade. Posso cancelar a qualquer momento.'].join('\n');
+  (function(){
+    var form=document.getElementById('form-newsletter');
+    if(!form)return;
+    var consent=form.querySelector('input[type="checkbox"]');
+    var btn=document.getElementById('btn-newsletter');
+    var status=document.getElementById('status-newsletter');
+    if(!consent||!btn)return;
+    function atualizar(){
+      btn.disabled=!consent.checked;
+      if(status)status.textContent=consent.checked
+        ? 'Autorização marcada. Toque no botão para concluir a inscrição na página da newsletter no Substack.'
+        : 'Marque a autorização (LGPD) para liberar a inscrição.';
     }
-  });
+    consent.addEventListener('change',atualizar);
+    form.addEventListener('submit',function(e){
+      if(!consent.checked){ e.preventDefault(); atualizar(); }
+    });
+    atualizar();
+  })();
 })();
 </script>
 <script data-goatcounter="https://amiloidosecardiaca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
