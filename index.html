@@ -259,6 +259,13 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
 .video-card .video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .video-card .video-play span{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff}
 .video-card .video-cta{display:block;padding:14px 18px 16px;font-weight:800;color:var(--teal);font-size:16px}
+.learning-objectives{margin:0 18px 16px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.learning-objectives h5{margin:0 0 8px;font-size:17px;color:var(--teal)}
+.learning-objectives ul{margin:0;padding-left:20px}
+.learning-objectives li{margin:4px 0}
+.pdf-download-row{margin:0 18px 8px}
+a.pdf-download{display:block;text-align:center;padding:13px 18px;border:2px solid var(--teal);border-radius:999px;font-weight:800;color:var(--teal);text-decoration:none;background:#fff}
+.pdf-note{margin:0 18px 16px;color:var(--muted);font-size:14px}
 .authorial .authorial-actions .btn{width:100%}
 @media(min-width:640px){.authorial .authorial-actions .btn{width:auto}}
 .authorial .authorial-ref,.authorial .authorial-legal{color:var(--muted);font-size:14.5px;line-height:1.65}
@@ -536,6 +543,16 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
           <span class="video-play" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
         </a>
         <a class="video-cta" href="https://youtu.be/PpRiUbxA4z0" target="_blank" rel="noopener">▶ Assistir no YouTube (14 min)</a>
+        <div class="learning-objectives">
+          <h5>Objetivos de aprendizagem</h5>
+          <ul>
+            <li>Reconhecer os sinais de alerta da ATTRwt e suspeitar cedo.</li>
+            <li>Aplicar a ordem diagnóstica: afastar AL, cintilografia com SPECT e genética do TTR.</li>
+            <li>Escolher o tratamento modificador e estruturar suporte e seguimento.</li>
+          </ul>
+        </div>
+        <p class="pdf-download-row"><a class="pdf-download" href="/downloads/referencias-diretriz-isa.b64.txt" data-src="/downloads/referencias-diretriz-isa.b64.txt" download="ficha-pratica-referencias-diretriz-isa-2026.pdf">Baixar ficha prática e referências (PDF)</a></p>
+        <p class="pdf-note">Material autoral em português, com a referência da diretriz e DOI. Sem cadastro.</p>
       </div>
       <p>A Sociedade Internacional de Amiloidose (ISA) publicou, em dezembro de 2026, a diretriz de diagnóstico e tratamento da amiloidose por transtirretina do tipo selvagem (ATTRwt) — a forma sem mutação genética, cada vez mais reconhecida como causa de insuficiência cardíaca, sobretudo em homens mais velhos. É, hoje, a referência mais atual sobre o tema, com recomendações classificadas por classe e nível de evidência no padrão ACC/AHA.</p>
       <p>Li a diretriz na íntegra e destaco cinco pontos práticos — e o que eles mudam na minha conduta.</p>
@@ -1349,5 +1366,8 @@ footer .legal p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
 })();
 </script>
 <script data-goatcounter="https://amiloidosecardiaca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+document.querySelectorAll('.pdf-download').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var label=a.textContent;a.textContent='Preparando PDF…';fetch(a.getAttribute('data-src')).then(function(r){return r.text()}).then(function(t){var bin=atob(t.trim());var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++){bytes[i]=bin.charCodeAt(i)}var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));var link=document.createElement('a');link.href=url;link.download='ficha-pratica-referencias-diretriz-isa-2026.pdf';document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);a.textContent=label}).catch(function(){a.textContent=label;window.location.href=a.getAttribute('data-src')})})});
+</script>
 </body>
 </html>
