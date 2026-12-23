@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso interativo do mês — Amiloidose Cardíaca</title>
+<link rel="alternate" hreflang="pt-BR" href="https://amiloidosecardiaca.com.br/caso-do-mes/">
+<link rel="alternate" hreflang="en" href="https://amiloidosecardiaca.com.br/en/caso-do-mes/">
+<link rel="alternate" hreflang="es" href="https://amiloidosecardiaca.com.br/es/caso-do-mes/">
+<meta name="description" content="Caso clínico sintético e interativo sobre amiloidose cardíaca: 4 perguntas com resposta comentada e referências. Sem cadastro.">
+<style>
+:root{--navy:#102a43;--red:#c0392b;--light:#eaf2f8;--ink:#1c2b39;--muted:#5a6b7a;--line:#d7e3ee;--ok:#147a4d;--bad:#b03a2e}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:#f6f9fc;line-height:1.6}
+.top{background:var(--navy);color:#fff;padding:28px 20px 22px;border-bottom:6px solid var(--red)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#9fc3e5}
+h1{font-size:30px;line-height:1.2;margin:8px 0 10px}
+.sub{color:#d6e6f5;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(16,42,67,.06)}
+.card h2{font-size:21px;margin:0 0 10px;color:var(--navy)}
+.tag{display:inline-block;background:var(--light);color:var(--navy);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin:0 6px 10px 0}
+.progress{height:10px;background:var(--light);border-radius:999px;overflow:hidden;margin:14px 0 4px}
+.progress i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.q{font-weight:700;font-size:18px;color:var(--navy)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:16px;cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--navy)}
+.opt.correct{border-color:var(--ok);background:#eaf7f0}
+.opt.wrong{border-color:var(--bad);background:#fdeeec}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{display:none;border-left:5px solid var(--navy);background:var(--light);border-radius:0 12px 12px 0;padding:14px 16px;margin-top:14px}
+.feedback.show{display:block}
+.feedback b:first-child{color:var(--navy)}
+.next{display:none;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;min-height:52px}
+.next.show{display:inline-block}
+.score{font-size:22px;font-weight:800;color:var(--navy)}
+.refs{font-size:14px;color:var(--muted)} .refs a{color:var(--navy)}
+footer{color:var(--muted);font-size:14px;padding:10px 0 40px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;border-radius:12px;padding:14px 20px;font-weight:700;margin:8px 8px 0 0}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.notice{font-size:14px;color:var(--muted)}
+.lang-switch{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;margin-bottom:14px}.lang-switch a{color:#d6e6f5;text-decoration:none}.lang-switch a[aria-current]{color:#fff;text-decoration:underline}.lang-switch .sep{color:#9fc3e5}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav class="lang-switch" aria-label="Language / Idioma / Lengua"><a href="/caso-do-mes/" hreflang="pt-BR" aria-current="true">🇧🇷 PT</a><span class="sep">|</span><a href="/en/caso-do-mes/" hreflang="en">🇺🇸 EN</a><span class="sep">|</span><a href="/es/caso-do-mes/" hreflang="es">🇪🇸 ES</a></nav>
+<div class="eyebrow">Caso interativo do mês · Janeiro de 2027</div>
+<h1>Parede espessa, voltagem baixa: e agora?</h1>
+<p class="sub">Um caso sintético em 4 perguntas, com resposta comentada e referências. Sem cadastro, sem salvar nada: o placar fica só na sua tela.</p>
+</div></header>
+<main class="wrap">
+<section class="card" aria-label="Vinheta do caso">
+<span class="tag">Caso sintético</span><span class="tag">Sem paciente real</span><span class="tag">5 minutos</span>
+<h2>A vinheta</h2>
+<p>Homem de 72 anos, insuficiência cardíaca com fração de ejeção preservada, dispneia aos esforços e edema de membros inferiores. Ecocardiograma: parede do ventrículo esquerdo com 16&nbsp;mm, função diastólica restritiva e <em>strain</em> longitudinal global reduzido com preservação apical. Eletrocardiograma: baixa voltagem nas derivações periféricas, sem padrão de sobrecarga. História de síndrome do túnel do carpo bilateral operada há 6 anos e de intolerância recente a anti-hipertensivos que antes tolerava bem. Troponina discretamente elevada de forma persistente e NT-proBNP desproporcional ao quadro.</p>
+<p><strong>Pergunta que o caso responde:</strong> como sair da suspeita para o tipo certo de amiloidose — sem cair nas armadilhas que atrasam o diagnóstico?</p>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<p class="notice" id="step">Pergunta 1 de 4</p>
+</section>
+
+<section class="card quiz" data-answer="1">
+<p class="q">1. Qual é o próximo passo mais adequado diante dessa suspeita?</p>
+<button class="opt">Tratar como cardiomiopatia hipertrófica e iniciar betabloqueador em dose plena</button>
+<button class="opt">Investigar amiloidose em paralelo: imunofixação sérica e urinária + cadeias leves livres, e imagem cardíaca direcionada</button>
+<button class="opt">Aguardar 6 meses e repetir o ecocardiograma para ver se a parede aumenta</button>
+<button class="opt">Solicitar apenas cintilografia óssea e encerrar a investigação se vier negativa</button>
+<div class="feedback"><b>Resposta comentada.</b> Parede espessa com baixa voltagem, túnel do carpo bilateral prévio, intolerância a anti-hipertensivos e biomarcadores desproporcionais formam o padrão clássico de alerta. A investigação precisa separar AL de ATTR desde o início: a triagem monoclonal (imunofixação sérica e urinária + cadeias leves livres) anda junto com a imagem, porque o tratamento e a urgência são completamente diferentes. Betabloqueador em dose plena pode piorar o débito em coração restritivo dependente de frequência.</div>
+<button class="next">Próxima pergunta</button>
+</section>
+
+<section class="card quiz" data-answer="2" hidden>
+<p class="q">2. A triagem mostra um pequeno componente monoclonal. A cintilografia óssea vem com captação cardíaca grau 2. Qual é a conduta correta?</p>
+<button class="opt">Diagnosticar ATTR do tipo selvagem sem biópsia, pois a cintilografia grau 2 fecha o diagnóstico</button>
+<button class="opt">Diagnosticar amiloidose AL apenas pelo componente monoclonal</button>
+<button class="opt">Não fechar tipo sem tecido: biópsia com tipagem da proteína amiloide (idealmente espectrometria de massa)</button>
+<button class="opt">Repetir a cintilografia em 1 ano para confirmar a captação</button>
+<div class="feedback"><b>Resposta comentada.</b> O diagnóstico de ATTR sem biópsia pela cintilografia só vale quando a triagem monoclonal é negativa. Com componente monoclonal presente, AL e ATTR podem coexistir — e errar o tipo muda todo o tratamento. É a armadilha mais importante do caso: captação na cintilografia não dispensa tipagem quando há proteína monoclonal.</div>
+<button class="next">Próxima pergunta</button>
+</section>
+
+<section class="card quiz" data-answer="0" hidden>
+<p class="q">3. A tipagem confirma amiloidose AL cardíaca. O que define a urgência e o teto da recuperação do coração?</p>
+<button class="opt">A profundidade e a velocidade da resposta hematológica (queda do dFLC), com tratamento dirigido ao clone sem demora</button>
+<button class="opt">A espessura da parede no ecocardiograma, isoladamente</button>
+<button class="opt">A fração de ejeção, que precisa cair para justificar tratamento</button>
+<button class="opt">A idade do paciente, que contraindica terapia dirigida ao clone</button>
+<div class="feedback"><b>Resposta comentada.</b> Na AL, além do depósito, a cadeia leve solúvel é diretamente tóxica ao cardiomiócito. Por isso o coração pode piorar rápido — e a recuperação cardíaca costuma atrasar meses em relação à resposta hematológica. Quanto mais profunda e rápida a queda do dFLC (diferença entre cadeia leve envolvida e não envolvida), maior a chance de resposta do órgão. É trabalho conjunto de cardiologia e hematologia desde o diagnóstico.</div>
+<button class="next">Próxima pergunta</button>
+</section>
+
+<section class="card quiz" data-answer="3" hidden>
+<p class="q">4. No acompanhamento, qual leitura está correta?</p>
+<button class="opt">Se o NT-proBNP não cair em 30 dias, o tratamento falhou</button>
+<button class="opt">Troponina tem corte de resposta que define sucesso terapêutico</button>
+<button class="opt">Fibrilação atrial nesse coração raramente forma trombo, então anticoagulação é dispensável</button>
+<button class="opt">Resposta cardíaca clássica é queda do NT-proBNP &gt;30% e &gt;300&nbsp;ng/L (basal ≥650), e a recuperação do órgão atrasa em relação à hematológica</button>
+<div class="feedback"><b>Resposta comentada.</b> Os critérios clássicos de resposta cardíaca usam o NT-proBNP com queda percentual e absoluta; a troponina entra como critério de progressão, não de resposta. E o coração amiloide forma trombo com facilidade, mesmo em ritmo sinusal — a decisão de anticoagular tem limiar baixo e é individualizada. Piora cardíaca apesar de resposta hematológica profunda pede procurar arritmia, doença de condução ou outra causa.</div>
+<button class="next">Ver o fecho do caso</button>
+</section>
+
+<section class="card" id="fecho" hidden>
+<h2>Fecho prático</h2>
+<p class="score" id="score"></p>
+<ul>
+<li><strong>Suspeitou, investigue os dois tipos em paralelo:</strong> triagem monoclonal completa + imagem cardíaca.</li>
+<li><strong>Componente monoclonal presente = tipagem obrigatória.</strong> Cintilografia positiva não fecha ATTR nesse cenário.</li>
+<li><strong>AL é urgência cardio-hematológica:</strong> resposta hematológica profunda e rápida é o teto da recuperação do coração.</li>
+<li><strong>Acompanhamento em camadas:</strong> dFLC primeiro, biomarcador depois, estrutura por último.</li>
+</ul>
+<p>Quer receber o próximo caso e os artigos novos resumidos em português?</p>
+<a class="btn" href="https://amiloidosecardiaca.com.br/#newsletter">Newsletter gratuita</a>
+<a class="btn ghost" href="https://amiloidosecardiaca.com.br/#perguntas">Caixa de perguntas</a>
+<p class="refs"><strong>Referências:</strong> Diretriz ISA 2026 de ATTRwt — <a href="https://doi.org/10.1080/13506129.2026.2774868">doi:10.1080/13506129.2026.2774868</a> · Yang G et al., ESC Heart Failure 2026 (amiloidose AL cardíaca) — <a href="https://doi.org/10.1093/eschf/xvag310">doi:10.1093/eschf/xvag310</a> · Diretriz ASH 2026 de diagnóstico da amiloidose AL, Blood Advances — <a href="https://doi.org/10.1182/bloodadvances.2025017073">doi:10.1182/bloodadvances.2025017073</a> · Critérios de resposta: Palladini et al., J Clin Oncol 2012, com clarificação de 2021; diretriz EHA-ISA, Amyloid 2023; Muchtar et al., J Clin Oncol 2023 (resposta cardíaca graduada).</p>
+</section>
+
+<footer>
+<p>Glauberson Cardoso Vieira — MÉDICO · CRM-MG 30.939 · Cardiologia RQE 7.753 · Medicina Intensiva RQE 32.723 · Área de atuação: amiloidose cardíaca · <a href="https://amiloidosecardiaca.com.br">amiloidosecardiaca.com.br</a></p>
+<p>Conteúdo educacional com caso sintético, sem paciente real. Não substitui avaliação médica nem define conduta para um caso concreto. Nenhum dado é coletado nesta página: sem cadastro e sem cookies novos.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var quizzes=[].slice.call(document.querySelectorAll('.quiz'));
+  var bar=document.getElementById('bar'), step=document.getElementById('step');
+  var score=0, done=0;
+  function update(){ bar.style.width=(done/quizzes.length*100)+'%';
+    step.textContent = done<quizzes.length ? ('Pergunta '+(done+1)+' de '+quizzes.length) : 'Caso concluído'; }
+  quizzes.forEach(function(card,idx){
+    var answer=+card.dataset.answer;
+    var opts=[].slice.call(card.querySelectorAll('.opt'));
+    var feedback=card.querySelector('.feedback'), next=card.querySelector('.next');
+    opts.forEach(function(btn,i){
+      btn.addEventListener('click',function(){
+        opts.forEach(function(b){b.disabled=true;});
+        opts[answer].classList.add('correct');
+        if(i===answer){score++;}else{btn.classList.add('wrong');}
+        feedback.classList.add('show'); next.classList.add('show');
+        done=idx+1; update();
+      });
+    });
+    next.addEventListener('click',function(){
+      card.hidden=true;
+      if(idx+1<quizzes.length){ quizzes[idx+1].hidden=false; quizzes[idx+1].scrollIntoView({behavior:'smooth',block:'start'}); }
+      else{
+        var f=document.getElementById('fecho'); f.hidden=false;
+        document.getElementById('score').textContent='Você acertou '+score+' de '+quizzes.length+'.';
+        f.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    });
+  });
+  update();
+})();
+</script>
+<script data-goatcounter="https://amiloidosecardiaca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
