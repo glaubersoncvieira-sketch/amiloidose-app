@@ -65,6 +65,127 @@ ul{padding-left:20px}
 </div></div></div>
 
 <div class="wrap newsletter-top-wrap"><a class="newsletter-top" href="#newsletter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Free newsletter</a></div>
+<!-- OUVIR-PAGINA-INICIO -->
+<style>
+.ouvir-bar{max-width:760px;margin:14px auto 0;padding:0 18px}
+.ouvir-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid #d7e3ee;border-left:6px solid #c0392b;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(16,42,67,.06)}
+.ouvir-in .ouvir-title{font-weight:800;color:#102a43}
+.ouvir-btn{font:inherit;font-weight:700;border-radius:12px;padding:11px 16px;min-height:50px;cursor:pointer;border:2px solid #102a43;background:#fff;color:#102a43}
+.ouvir-btn.red{background:#c0392b;border-color:#c0392b;color:#fff}
+.ouvir-btn:disabled{opacity:.45;cursor:not-allowed}
+.ouvir-note{flex-basis:100%;font-size:.88rem;color:#5a6b7a;margin:0}
+#ouvir-status{flex-basis:100%;font-weight:700;color:#102a43;margin:0;min-height:1.4em}
+.ouvir-btn:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+@media (prefers-color-scheme:dark){.ouvir-in{background:#16283a;border-color:#2c4a66}.ouvir-in .ouvir-title,#ouvir-status{color:#eaf2f8}.ouvir-btn{background:#16283a;color:#eaf2f8;border-color:#9fc3e5}.ouvir-btn.red{background:#c0392b;border-color:#c0392b;color:#fff}.ouvir-note{color:#b9cbdd}}
+</style>
+<div class="ouvir-bar" role="region" aria-label="Accessibility">
+<div class="ouvir-in">
+<span class="ouvir-title">Accessibility</span>
+<button class="ouvir-btn red" id="ouvir-listen" type="button">▶ Listen to this page</button>
+<button class="ouvir-btn" id="ouvir-pause" type="button" disabled>Pause</button>
+<button class="ouvir-btn" id="ouvir-stop" type="button" disabled>Stop</button>
+<p class="ouvir-note">Your device’s voice, with nothing sent to a server and no cookies.</p>
+<p id="ouvir-status" role="status" aria-live="polite"></p>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+var listenBtn=document.getElementById('ouvir-listen');
+var pauseBtn=document.getElementById('ouvir-pause');
+var stopBtn=document.getElementById('ouvir-stop');
+var status=document.getElementById('ouvir-status');
+var synth=window.speechSynthesis||null;
+var speaking=false,paused=false,queue=[],queueIndex=0;
+function setStatus(m){status.textContent=m;}
+function setButtons(){
+  listenBtn.disabled=speaking;
+  pauseBtn.disabled=!speaking;
+  stopBtn.disabled=!speaking;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+}
+function pickVoice(){
+  if(!synth)return null;
+  var voices=synth.getVoices()||[];
+  var exact=voices.filter(function(v){return v.lang&&v.lang.toLowerCase()==='en-US'.toLowerCase();});
+  var prefix=voices.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('en')===0;});
+  return exact[0]||prefix[0]||null;
+}
+function visible(el){
+  if(el.hidden)return false;
+  var s=window.getComputedStyle(el);
+  return s.display!=='none'&&s.visibility!=='hidden';
+}
+function collectText(){
+  var root=document.querySelector('main')||document.body;
+  var nodes=root.querySelectorAll('h1,h2,h3,h4,p,li');
+  var parts=[],seen={};
+  [].slice.call(nodes).forEach(function(el){
+    if(el.closest('form,nav,button,.ouvir-bar'))return;
+    if(!visible(el))return;
+    var text=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(text.length<3||seen[text])return;
+    seen[text]=1;
+    /* trechos curtos: navegadores cortam falas longas */
+    var sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+    var chunk='';
+    sentences.forEach(function(s){
+      s=s.trim();
+      if(!s)return;
+      if((chunk+' '+s).length>220&&chunk){parts.push(chunk);chunk=s;}
+      else{chunk=chunk?chunk+' '+s:s;}
+      while(chunk.length>220){parts.push(chunk.slice(0,220));chunk=chunk.slice(220);}
+    });
+    if(chunk)parts.push(chunk);
+  });
+  return parts;
+}
+function speakNext(){
+  if(queueIndex>=queue.length){finish('Reading finished.');return;}
+  var utter=new SpeechSynthesisUtterance(queue[queueIndex]);
+  utter.lang='en-US';
+  var voice=pickVoice();
+  if(voice)utter.voice=voice;
+  utter.rate=1;
+  utter.onend=function(){if(speaking){queueIndex++;speakNext();}};
+  utter.onerror=function(e){
+    if(e.error==='interrupted'||e.error==='canceled')return;
+    finish('Reading was interrupted by the device. Please try again.');
+  };
+  synth.speak(utter);
+}
+function finish(msg){
+  speaking=false;paused=false;queue=[];queueIndex=0;
+  setButtons();setStatus(msg||'');
+}
+listenBtn.addEventListener('click',function(){
+  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){
+    setStatus('This browser does not offer voice reading. Please try an up-to-date browser.');return;
+  }
+  synth.cancel();
+  queue=collectText();queueIndex=0;
+  speaking=true;paused=false;
+  setButtons();
+  setStatus('Reading the page with your device’s voice…');
+  speakNext();
+});
+pauseBtn.addEventListener('click',function(){
+  if(!synth||!speaking)return;
+  if(paused){synth.resume();paused=false;setStatus('Reading resumed.');}
+  else{synth.pause();paused=true;setStatus('Reading paused.');}
+  setButtons();
+});
+stopBtn.addEventListener('click',function(){
+  if(!synth)return;
+  speaking=false;
+  synth.cancel();
+  finish('Reading stopped.');
+});
+window.addEventListener('beforeunload',function(){if(synth)synth.cancel();});
+setButtons();
+})();
+</script>
+<!-- OUVIR-PAGINA-FIM -->
 <main>
 <section id="inicio"><div class="wrap">
 <p class="eyebrow">Cardiology • Rare diseases • Nova Lima — MG, Brazil</p>
@@ -114,6 +235,15 @@ ul{padding-left:20px}
 <p><a class="btn" href="/en/hq/">Read the comic</a></p></div>
 </div></section>
 <!-- HQ-SERIE-FIM -->
+
+<!-- GLOSSARIO-INICIO: cartão do glossário vivo EN (preservar na rotina diária) -->
+<section id="glossario"><div class="wrap">
+<p class="eyebrow">For patients and families</p><h2>Living glossary: the terms, without the mystery</h2>
+<div class="card"><p>AL, ATTRwt, light chain, scintigraphy, strain… Each term explained first in plain language, then with the technical precision in one line. With search and a "Listen to this page" button.</p>
+<p><a class="btn" href="/en/glossario/">Open the glossary</a></p></div>
+</div></section>
+<!-- GLOSSARIO-FIM -->
+
 
 <section id="contato"><div class="wrap">
 <p class="eyebrow">In-person visit</p><h2>Contact and booking</h2>
