@@ -80,9 +80,6 @@ ul{padding-left:20px}
 @keyframes missionAurora1{from{transform:translate(0,0) scale(1)}to{transform:translate(38%,22%) scale(1.25)}}
 @keyframes missionAurora2{from{transform:translate(0,0) scale(1.15)}to{transform:translate(-32%,-20%) scale(.95)}}
 .mission-copy{text-shadow:0 1px 18px rgba(255,255,230,.45)}
-.mission-music{border:1px solid #1d9e57;background:#eaffef;color:#075c38;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-.mission-music[aria-pressed="true"]{background:#0a7a44;color:#fff}
-.mission-music[hidden]{display:none}
 .mission-carousel.is-paused .mission-slide--mission::before,.mission-carousel.is-paused .mission-slide--mission::after{animation-play-state:paused}
 @keyframes missionGlow{from{background-position:0% 35%}to{background-position:100% 65%}}
 .mission-fibrils{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
@@ -274,7 +271,6 @@ setButtons();
       <button class="mission-dot" type="button" aria-label="Ver tarjeta 1, imagen" aria-current="true"></button>
       <button class="mission-dot" type="button" aria-label="Ver tarjeta 2, misión" aria-current="false"></button>
       <button class="mission-pause" type="button" aria-pressed="false" data-pause="Pausar animación" data-play="Reanudar animación">Pausar animación</button>
-      <button class="mission-music" type="button" hidden aria-pressed="false" aria-label="♪ Silenciar música">♪ Silenciar música</button>
     </div>
   </div>
 <p class="eyebrow">Cardiología • Enfermedades raras • Nova Lima — MG, Brasil</p>
@@ -471,86 +467,6 @@ document.querySelectorAll('.pdf-download').forEach(function(a){a.addEventListene
     pause.textContent=paused?pause.dataset.play:pause.dataset.pause;
   });}
 
-  var musicBtn=car.querySelector('.mission-music'), actx=null, master=null, timer=null, step=0, playing=false, musicStarted=false, musicMuted=false;
-  /* Trilha original "ciência/descoberta": pulso eletrônico suave, arpejos
-     cristalinos e textura luminosa Dmaj9-Bm9-Gmaj9-Aadd9 a 92 BPM.
-     Síntese WebAudio, sem arquivo externo; começa no primeiro gesto. */
-  var chords=[[146.83,185,220,329.63],[123.47,146.83,185,220],[98,123.47,146.83,220],[110,138.59,164.81,246.94]];
-  var arpIndex=[0,1,2,3,2,1,2,3], arpOctave=[4,4,4,2,4,4,2,4];
-  function note(freq,t,dur,vol,type,pan,attack){
-    var o=actx.createOscillator(),g=actx.createGain();
-    o.type=type||'sine';o.frequency.value=freq;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(attack||0.04));
-    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    o.connect(g);
-    if(pan&&actx.createStereoPanner){var p=actx.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(master);}
-    else{g.connect(master);}
-    o.start(t);o.stop(t+dur+0.1);
-  }
-  function pulse(t,accent){
-    var o=actx.createOscillator(),g=actx.createGain();
-    o.type='sine';
-    o.frequency.setValueAtTime(150,t);
-    o.frequency.exponentialRampToValueAtTime(72,t+0.16);
-    g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(accent?0.16:0.095,t+0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+0.3);
-  }
-  function scheduleBar(){
-    if(!playing)return;
-    var bar=Math.floor(step/8), chord=chords[bar%4], t=actx.currentTime+0.06, eighth=60/92/2;
-    chord.forEach(function(f,i){
-      note(f*2,t,8*eighth+0.35,0.020,'sine',-0.45+i*0.3,0.45);
-      note(f*2*1.003,t,8*eighth+0.35,0.010,'sine',0.45-i*0.3,0.55);
-    });
-    note(chord[0],t,1.35,0.055,'sine',0,0.02);
-    note(chord[0]*1.5,t+4*eighth,1.1,0.032,'sine',0,0.02);
-    for(var i=0;i<8;i++){
-      var at=t+i*eighth, f=chord[arpIndex[i]]*arpOctave[i], pan=-0.35+(i%4)*0.23;
-      if(i%2===0)pulse(at,i===0);
-      note(i%2===0?1567.98:2093,at,0.07,0.0075,'sine',i%2===0?-0.55:0.55,0.003);
-      note(f,at,1.15,0.052,'triangle',pan,0.012);
-      note(f*2,at,0.55,0.010,'sine',-pan,0.012);
-    }
-    if(bar%2===1){
-      [4,6,8].forEach(function(m,j){note(chord[3]*m,t+(4+j)*eighth,0.9,0.014,'sine',0.25-j*0.25,0.012);});
-    }
-    step+=8;
-    timer=setTimeout(scheduleBar,8*eighth*1000-120);
-  }
-  function stopMusic(muted){
-    playing=false;clearTimeout(timer);
-    if(muted)musicMuted=true; else musicStarted=false;
-    if(master&&actx){master.gain.cancelScheduledValues(actx.currentTime);master.gain.linearRampToValueAtTime(0,actx.currentTime+0.35);}
-    if(musicBtn){musicBtn.hidden=true;musicBtn.setAttribute('aria-pressed','false');}
-  }
-  function startMusic(){
-    if(playing||musicStarted||musicMuted)return;
-    musicStarted=true;
-    try{
-      if(!actx){
-        actx=new (window.AudioContext||window.webkitAudioContext)();
-        master=actx.createGain();master.gain.value=0.9;
-        var filter=actx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=6500;filter.Q.value=0.4;
-        var comp=actx.createDynamicsCompressor();
-        master.connect(filter);filter.connect(comp);comp.connect(actx.destination);
-      }
-      actx.resume();master.gain.cancelScheduledValues(actx.currentTime);master.gain.linearRampToValueAtTime(0.9,actx.currentTime+0.4);
-      playing=true;
-      if(musicBtn){musicBtn.hidden=false;musicBtn.setAttribute('aria-pressed','true');}
-      scheduleBar();
-    }catch(e){}
-  }
-  if(musicBtn){musicBtn.addEventListener('click',function(e){e.stopPropagation();stopMusic(true);});}
-  /* Sem botão de iniciar: a música começa automaticamente no primeiro
-     gesto do visitante em qualquer lugar da página (toque, deslize ou
-     tecla), como o navegador permite. O botão discreto de silenciar só
-     aparece depois que ela começa. */
-  ['pointerdown','touchstart','keydown'].forEach(function(ev){
-    document.addEventListener(ev,function(){startMusic();},{passive:true,capture:true});
-  });
-  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)stopMusic(false);});
   setActive(0);
  });
 })();
