@@ -52,6 +52,15 @@ h1{font-size:clamp(32px,7vw,46px);margin:10px 0}h2{font-size:clamp(26px,5.5vw,34
 footer{border-top:1px solid var(--line);margin-top:36px;padding:24px 0 48px;font-size:14.5px;color:var(--muted)}
 footer h3{color:var(--ink);font-size:18px}.legal-id{color:var(--ink)}
 ul{padding-left:20px}
+
+/* MENU-INTENCAO-INICIO */
+.intent-menu{border-top:1px solid var(--line)}
+.intent-menu-in{display:flex;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.intent-menu-in::-webkit-scrollbar{display:none}
+.intent-menu a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;line-height:1}
+.intent-menu a:active{background:var(--teal-soft)}
+.intent-menu a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* MENU-INTENCAO-FIM */
 </style>
 </head>
 <body>
@@ -62,7 +71,11 @@ ul{padding-left:20px}
 </div></header>
 <div class="booking-strip"><div class="wrap strip-in">
 <a class="strip-book" href="https://wa.me/553132867976" target="_blank" rel="noopener"><span class="book-name">Dr. Glauberson Cardoso Vieira</span><span class="book-role">Cardiólogo — área de actuación: amiloidosis cardíaca</span><span class="book-cta">Agendar consulta • +55 31 3286-7976</span></a>
-</div></div></div>
+</div></div>
+<!-- MENU-INTENCAO-INICIO -->
+<nav class="intent-menu" aria-label="Menú por intención"><div class="wrap intent-menu-in"><a href="/es/diretrizes/">Guías</a><a href="#calculadora">Herramientas</a><a href="#caso-do-mes">Caso del mes</a><a href="#hq">Cómic</a><a href="#glossario">Glosario</a><a href="#contato">Contacto</a></div></nav>
+<!-- MENU-INTENCAO-FIM -->
+</div>
 
 <div class="wrap newsletter-top-wrap"><a class="newsletter-top" href="#newsletter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Boletín gratuito</a></div>
 <!-- OUVIR-PAGINA-INICIO -->
