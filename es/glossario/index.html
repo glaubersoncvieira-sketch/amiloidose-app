@@ -27,6 +27,16 @@ h1{font-size:1.9rem;line-height:1.2;margin:8px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0;box-shadow:0 2px 10px rgba(16,42,67,.06)}
 .card h2{font-size:1.3rem;margin:0 0 10px;color:var(--navy)}
 .tools h2{margin-bottom:6px}
+/* Acessibilidade compacta (prévia 25/12/2026) */
+.card.tools{padding:10px 14px;margin:12px 0;border-left:4px solid var(--red);border-radius:14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.card.tools h2{font-size:.92rem;margin:0}
+.card.tools .notice{font-size:.78rem;margin:0}
+.card.tools .btnrow{margin:0;gap:6px}
+.card.tools .btn{padding:5px 12px;min-height:34px;font-size:.85rem;border-width:1.5px;border-radius:999px}
+.card.tools #voice-status{font-size:.8rem;margin:0}
+.card.tools #voice-status:empty{display:none}
+@media(max-width:560px){.card.tools .notice{display:none}}
+
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 button{font:inherit}
 .btn{background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:52px}
@@ -82,7 +92,7 @@ body.contrast a{text-decoration:underline}
 
 <section class="card tools" aria-label="Accesibilidad">
 <h2>Accesibilidad</h2>
-<p class="notice">La voz es la de su propio dispositivo (Web Speech API): nada se envía a un servidor y no se crea ninguna cookie.</p>
+<p class="notice">Voz del dispositivo · sin cookies</p>
 <div class="btnrow">
 <button class="btn red" id="btn-listen" type="button">▶ Escuchar esta página</button>
 <button class="btn ghost" id="btn-pause" type="button" disabled>Pausar</button>
@@ -91,7 +101,7 @@ body.contrast a{text-decoration:underline}
 <button class="btn ghost" id="btn-contrast" type="button" aria-pressed="false">Alto contraste</button>
 </div>
 <p id="voice-status" role="status" aria-live="polite"></p>
-<p class="notice">La letra más grande y el alto contraste valen solo mientras esta página esté abierta — nada se guarda en el dispositivo.</p>
+<p class="notice">Letra/contraste solo en esta página · nada guardado</p>
 </section>
 
 <section class="card" aria-label="Buscar un término">
