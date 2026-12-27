@@ -810,7 +810,59 @@ setButtons();
   <section id="artigos"><div class="wrap">
     <div class="sec-head"><div class="eyebrow">Evidência recente</div><p class="atualizado" id="artigos-atualizado">Atualizado em 27/12/2026</p>
     <h2>Artigos recentes — com resumo em português</h2><p>Cada artigo abaixo traz o resumo no formato de abstract: <strong>Objetivo, Métodos, Resultados e Conclusão</strong>. Toque no título ou em “Ler o artigo original” para ir à fonte.</p></div>
-    <div class="filtro-artigos">
+    <!-- QUICK-TAKE-INICIO -->
+<style>
+.qt-card{background:#102a43;color:#eaf2f8;border-radius:18px;padding:20px;margin:0 0 18px}
+.qt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qt-badge{background:#c0392b;color:#fff;font-weight:800;border-radius:999px;padding:5px 14px;font-size:.85rem;letter-spacing:.04em}
+.qt-dur{color:#b9cbdd;font-size:.9rem}
+.qt-card h3{color:#fff;font-size:1.55rem;margin:12px 0 6px;line-height:1.2}
+.qt-card p{color:#cfe0ef;margin:0 0 14px}
+.qt-btns{display:flex;gap:10px;flex-wrap:wrap}
+.qt-btn{font:inherit;font-weight:700;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;border:1.5px solid #9fc3e5;background:transparent;color:#fff}
+.qt-btn.main{background:#fff;color:#102a43;border-color:#fff}
+.qt-btn:disabled{opacity:.45;cursor:not-allowed}
+.qt-btn:focus-visible{outline:3px solid #7fb3e0;outline-offset:2px}
+.qt-note{font-size:.82rem;color:#5a6b7a;margin:-8px 0 18px}
+</style>
+<div class="qt-card" id="quick-take" role="region" aria-label="Quick Take">
+<div class="qt-top"><span class="qt-badge">▶ QUICK TAKE</span><span class="qt-dur">áudio · 2–3 min</span></div>
+<h3>Os artigos da semana em áudio</h3>
+<p>21 a 27/12/2026 · 7 artigos novos: ATTR hereditária, PET, ferro e plasmócitos na AL, novo traçador e o atraso diagnóstico no mundo real.</p>
+<div class="qt-btns">
+<button class="qt-btn main" id="qt-listen" type="button">▶ Ouvir agora</button>
+<button class="qt-btn" id="qt-pause" type="button" disabled>Pausar</button>
+<button class="qt-btn" id="qt-stop" type="button" disabled>Parar</button>
+</div>
+</div>
+<p class="qt-note">Voz do aparelho · sem cookies · áudio em português. Ao trocar a língua no topo, o áudio acompanha a língua escolhida.</p>
+<script>
+(function(){
+"use strict";
+var LANG="pt-BR",PREFIX="pt",TEXT="Quick Take da semana, de 21 a 27 de dezembro. Sete artigos novos, o essencial de cada um. Na ATTR hereditária, uma variante rara, a A117S, mostrou em Taiwan polineuropatia, disautonomia e cardiomiopatia em 90% dos casos. E quando a cintilografia óssea é negativa, o PET com flutemetamol pode fechar o diagnóstico, lembrando que esse traçador ainda não está disponível no Brasil. Na amiloidose AL, três frentes: a deficiência de ferro é frequente, mas a prevalência muda conforme a definição, e o valor prognóstico ainda é preliminar. Até os plasmócitos não malignos mudam na AL, e voltam ao perfil saudável com o tratamento. E a revisão do grupo Yang organiza a AL cardíaca como síndrome própria de insuficiência cardíaca, do diagnóstico ao prognóstico. Em imagem, um novo traçador de PET foi desenhado para reconhecer seletivamente os depósitos de amiloidose AL no coração. E no mundo real, Alemanha e Espanha mostram o tamanho do atraso: diagnóstico em 7 meses num país, 24 no outro. O fio da semana: diagnosticar mais cedo continua sendo a intervenção que mais muda o destino. Os resumos completos, com link para cada fonte, estão logo abaixo, nesta página.";
+var listenBtn=document.getElementById('qt-listen'),pauseBtn=document.getElementById('qt-pause'),stopBtn=document.getElementById('qt-stop');
+var synth=window.speechSynthesis||null,speaking=false,paused=false,chunks=[],idx=0;
+function setButtons(){listenBtn.disabled=speaking;pauseBtn.disabled=!speaking;stopBtn.disabled=!speaking;pauseBtn.textContent=paused?"Continuar":"Pausar";}
+function pickVoice(){if(!synth)return null;var vs=synth.getVoices()||[];
+ var exact=vs.filter(function(v){return v.lang&&v.lang.toLowerCase()===LANG.toLowerCase();});
+ var pre=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(PREFIX)===0;});
+ return exact[0]||pre[0]||null;}
+function speakNext(){if(idx>=chunks.length){speaking=false;paused=false;setButtons();return;}
+ var u=new SpeechSynthesisUtterance(chunks[idx]);u.lang=LANG;var v=pickVoice();if(v)u.voice=v;
+ u.onend=function(){idx++;if(speaking&&!paused)speakNext();};
+ u.onerror=function(){idx++;if(speaking&&!paused)speakNext();};
+ synth.speak(u);}
+listenBtn.addEventListener('click',function(){if(!synth)return;
+ chunks=TEXT.match(/[^.!?]+[.!?]+/g)||[TEXT];idx=0;speaking=true;paused=false;setButtons();speakNext();});
+pauseBtn.addEventListener('click',function(){if(!synth||!speaking)return;
+ if(paused){paused=false;synth.resume();}else{paused=true;synth.pause();}setButtons();});
+stopBtn.addEventListener('click',function(){if(!synth)return;speaking=false;paused=false;synth.cancel();setButtons();});
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=function(){};
+setButtons();
+})();
+</script>
+<!-- QUICK-TAKE-FIM -->
+<div class="filtro-artigos">
       <input type="search" id="busca-artigos" placeholder="Buscar nos artigos (ex.: tafamidis, túnel do carpo, CAR-T)" aria-label="Buscar nos artigos">
       <div class="chips" role="group" aria-label="Filtrar por tema">
         <button type="button" class="chip" data-filter="todos" aria-pressed="true">Todos</button>

@@ -346,6 +346,58 @@ setButtons();
 <p class="cred">Glauberson Cardoso Vieira — MÉDICO — CRM-MG 30.939 · Cardiologia RQE 7.753 · Medicina Intensiva RQE 32.723</p>
 <h2>Shortcuts</h2>
 <nav class="shortcuts" aria-label="Shortcuts"><a href="https://radiant-flan-61c468.netlify.app" target=_blank rel=noopener>Calculator</a><a href="https://wa.me/553132867976" target=_blank rel=noopener>Book</a><a href="https://wa.me/5531992963495" target=_blank rel=noopener>WhatsApp</a><a href="/#artigos">Articles (PT)</a><a href="#diretriz-isa-2026">Guideline</a><a href="#perguntas">Questions</a></nav>
+<!-- QUICK-TAKE-INICIO -->
+<style>
+.qt-card{background:#102a43;color:#eaf2f8;border-radius:18px;padding:20px;margin:0 0 18px}
+.qt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qt-badge{background:#c0392b;color:#fff;font-weight:800;border-radius:999px;padding:5px 14px;font-size:.85rem;letter-spacing:.04em}
+.qt-dur{color:#b9cbdd;font-size:.9rem}
+.qt-card h3{color:#fff;font-size:1.55rem;margin:12px 0 6px;line-height:1.2}
+.qt-card p{color:#cfe0ef;margin:0 0 14px}
+.qt-btns{display:flex;gap:10px;flex-wrap:wrap}
+.qt-btn{font:inherit;font-weight:700;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;border:1.5px solid #9fc3e5;background:transparent;color:#fff}
+.qt-btn.main{background:#fff;color:#102a43;border-color:#fff}
+.qt-btn:disabled{opacity:.45;cursor:not-allowed}
+.qt-btn:focus-visible{outline:3px solid #7fb3e0;outline-offset:2px}
+.qt-note{font-size:.82rem;color:#5a6b7a;margin:-8px 0 18px}
+</style>
+<div class="qt-card" id="quick-take" role="region" aria-label="Quick Take">
+<div class="qt-top"><span class="qt-badge">▶ QUICK TAKE</span><span class="qt-dur">audio · 2–3 min</span></div>
+<h3>This week's articles in audio</h3>
+<p>Dec 21–27, 2026 · 7 new articles: hereditary ATTR, PET imaging, iron and plasma cells in AL, a new tracer, and diagnostic delay in the real world.</p>
+<div class="qt-btns">
+<button class="qt-btn main" id="qt-listen" type="button">▶ Listen now</button>
+<button class="qt-btn" id="qt-pause" type="button" disabled>Pause</button>
+<button class="qt-btn" id="qt-stop" type="button" disabled>Stop</button>
+</div>
+</div>
+<p class="qt-note">Your device's voice · no cookies · audio in English. Switching the language at the top switches the audio language too.</p>
+<script>
+(function(){
+"use strict";
+var LANG="en",PREFIX="en",TEXT="Quick Take of the week, December 21 to 27. Seven new articles, the essentials of each one. In hereditary ATTR, a rare variant, A117S, showed polyneuropathy, dysautonomia and cardiomyopathy in 90 percent of cases in Taiwan. And when bone scintigraphy is negative, flutemetamol PET may close the diagnosis, keeping in mind that this tracer is not yet available in Brazil. In AL amyloidosis, three fronts: iron deficiency is frequent, but prevalence changes with the definition used, and its prognostic value is still preliminary. Even non-malignant plasma cells change in AL, and return to a healthy profile with treatment. And the Yang group review organizes cardiac AL as its own heart failure syndrome, from diagnosis to prognosis. In imaging, a new PET tracer was designed to selectively recognize AL amyloid deposits in the heart. And in the real world, Germany and Spain show the size of the delay: diagnosis in 7 months in one country, 24 in the other. The thread of the week: diagnosing earlier remains the intervention that most changes the outcome. The full summaries, with a link to each source, are on the Portuguese articles page.";
+var listenBtn=document.getElementById('qt-listen'),pauseBtn=document.getElementById('qt-pause'),stopBtn=document.getElementById('qt-stop');
+var synth=window.speechSynthesis||null,speaking=false,paused=false,chunks=[],idx=0;
+function setButtons(){listenBtn.disabled=speaking;pauseBtn.disabled=!speaking;stopBtn.disabled=!speaking;pauseBtn.textContent=paused?"Resume":"Pause";}
+function pickVoice(){if(!synth)return null;var vs=synth.getVoices()||[];
+ var exact=vs.filter(function(v){return v.lang&&v.lang.toLowerCase()===LANG.toLowerCase();});
+ var pre=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(PREFIX)===0;});
+ return exact[0]||pre[0]||null;}
+function speakNext(){if(idx>=chunks.length){speaking=false;paused=false;setButtons();return;}
+ var u=new SpeechSynthesisUtterance(chunks[idx]);u.lang=LANG;var v=pickVoice();if(v)u.voice=v;
+ u.onend=function(){idx++;if(speaking&&!paused)speakNext();};
+ u.onerror=function(){idx++;if(speaking&&!paused)speakNext();};
+ synth.speak(u);}
+listenBtn.addEventListener('click',function(){if(!synth)return;
+ chunks=TEXT.match(/[^.!?]+[.!?]+/g)||[TEXT];idx=0;speaking=true;paused=false;setButtons();speakNext();});
+pauseBtn.addEventListener('click',function(){if(!synth||!speaking)return;
+ if(paused){paused=false;synth.resume();}else{paused=true;synth.pause();}setButtons();});
+stopBtn.addEventListener('click',function(){if(!synth)return;speaking=false;paused=false;synth.cancel();setButtons();});
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=function(){};
+setButtons();
+})();
+</script>
+<!-- QUICK-TAKE-FIM -->
 <div class="notice"><h3 style="margin-top:0">Daily updates in Portuguese</h3><p>The latest articles are summarized in Portuguese on the <a href="/#artigos">Portuguese page</a>, with a link to each original source. This English version covers the main pages: the ISA 2026 guideline, the calculator, questions, newsletter, privacy and booking.</p></div>
 </div></section>
 
