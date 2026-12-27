@@ -729,5 +729,85 @@ document.querySelectorAll('.pdf-download').forEach(function(a){a.addEventListene
 })();
 /* GLOBO-CENTROS-FIM */
 </script>
+<!-- SELOS-FILTROS-INICIO -->
+<style>
+.fmt-chips{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:10px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fmt-chips::-webkit-scrollbar{display:none}
+.fmt-chip{flex:0 0 auto;border:1px solid var(--line,#d7e3ee);background:var(--surface,#fff);color:var(--ink,#1c2b39);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit}
+.fmt-chip[aria-pressed="true"]{background:#102a43;color:#fff;border-color:#102a43}
+.fmt-badge{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+</style>
+<script>
+(function(){
+ var lang=(document.documentElement.lang||'pt').slice(0,2);
+ var L={pt:{all:'Todos',audio:'Áudio',caso:'Caso',diretriz:'Diretriz',artigo:'Artigo',read:'leitura',min:'min',aria:'Filtrar por formato',
+   casoH:'Parede espessa, voltagem baixa: e agora?',casoP:'Caso interativo do mês, com perguntas e resposta comentada.',casoLink:'Responder o caso >',casoUrl:'/caso-do-mes/'},
+  en:{all:'All',audio:'Audio',caso:'Case',diretriz:'Guideline',artigo:'Article',read:'read',min:'min',aria:'Filter by format',
+   casoH:'Thickened wall, low voltage: now what?',casoP:'Interactive case of the month, with questions and commented answers.',casoLink:'Answer the case >',casoUrl:'/en/caso-do-mes/'},
+  es:{all:'Todos',audio:'Audio',caso:'Caso',diretriz:'Guía',artigo:'Artículo',read:'lectura',min:'min',aria:'Filtrar por formato',
+   casoH:'Pared engrosada, voltaje bajo: ¿y ahora?',casoP:'Caso interactivo del mes, con preguntas y respuestas comentadas.',casoLink:'Responder el caso >',casoUrl:'/es/caso-do-mes/'}}[lang]||{};
+ function mins(el){var w=(el.textContent||'').trim().split(/\s+/).length;return Math.max(1,Math.round(w/180));}
+ function badge(el,fmt,label){if(el.querySelector('.fmt-badge'))return;var b=document.createElement('span');b.className='fmt-badge';b.textContent=label;el.insertBefore(b,el.firstChild);}
+ var items=[]; // {el, fmt}
+ // Quick Take = áudio
+ var qt=document.getElementById('quick-take');
+ if(qt){qt.setAttribute('data-format','audio');items.push({el:qt,fmt:'audio'});}
+ // Artigos PT
+ var arts=[].slice.call(document.querySelectorAll('#artigos article[data-themes], #artigos article.article'));
+ arts.forEach(function(a){
+   var fmt=(a.id==='diretriz-isa-2026'||a.classList.contains('authorial'))?'diretriz':'artigo';
+   a.setAttribute('data-format',fmt);
+   badge(a,fmt,(fmt==='diretriz'?L.diretriz:L.artigo)+' · '+L.read+' '+mins(a)+' '+L.min);
+   items.push({el:a,fmt:fmt});
+ });
+ // EN/ES: diretriz e caso pelos títulos
+ if(!arts.length){
+   [].slice.call(document.querySelectorAll('h2,h3')).forEach(function(h){
+     var t=h.textContent||'';var box=h.closest('section,article,div.card')||h.parentElement;
+     if(/ISA 2026/.test(t)&&/guideline|directriz/i.test(t)){box.setAttribute('data-format','diretriz');badge(box,'diretriz',L.diretriz+' · '+L.read+' '+mins(box)+' '+L.min);items.push({el:box,fmt:'diretriz'});}
+     if(/case of the month|caso interactivo/i.test(t)){box.setAttribute('data-format','caso');badge(box,'caso',L.caso+' · 5 '+L.min);items.push({el:box,fmt:'caso'});}
+   });
+ }
+ // PT: cartão do caso dentro da lista de artigos
+ if(arts.length&&!document.getElementById('fmt-caso-card')){
+   var c=document.createElement('article');c.className='article';c.id='fmt-caso-card';
+   c.setAttribute('data-format','caso');c.setAttribute('data-themes','diagnostico imagem');
+   c.innerHTML='<span class="fmt-badge">'+L.caso+' · 5 '+L.min+'</span><h3>'+L.casoH+'</h3><p>'+L.casoP+'</p><p><a href="'+L.casoUrl+'">'+L.casoLink+'</a></p>';
+   var dir=document.getElementById('diretriz-isa-2026');
+   if(dir&&dir.parentNode)dir.parentNode.insertBefore(c,dir.nextSibling);
+   items.push({el:c,fmt:'caso'});
+ }
+ if(!items.length)return;
+ // Chips de formato
+ var anchor=document.querySelector('.filtro-artigos .chips')||qt;
+ if(!anchor||document.querySelector('.fmt-chips'))return;
+ var row=document.createElement('div');row.className='fmt-chips';row.setAttribute('role','group');row.setAttribute('aria-label',L.aria);
+ var fmt='todos';
+ [['todos',L.all],['audio',L.audio],['caso',L.caso],['diretriz',L.diretriz],['artigo',L.artigo]].forEach(function(p){
+   var b=document.createElement('button');b.type='button';b.className='fmt-chip';b.setAttribute('data-format-filter',p[0]);
+   b.setAttribute('aria-pressed',p[0]==='todos'?'true':'false');b.textContent=p[1];
+   b.addEventListener('click',function(){fmt=p[0];
+     [].slice.call(row.children).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+     aplicar();});
+   row.appendChild(b);
+ });
+ if(anchor.classList&&anchor.classList.contains('chips'))anchor.parentNode.insertBefore(row,anchor);
+ else anchor.parentNode.insertBefore(row,anchor);
+ function aplicar(){
+   items.forEach(function(it){
+     if(fmt!=='todos'&&it.fmt!==fmt){it.el.hidden=true;}
+     else if(fmt!=='todos'){it.el.hidden=false;}
+   });
+ }
+ // Reaplica após busca/tema (o filtro existente roda primeiro)
+ var busca=document.getElementById('busca-artigos');
+ if(busca)busca.addEventListener('input',function(){setTimeout(aplicar,0);});
+ [].slice.call(document.querySelectorAll('.chip[data-filter]')).forEach(function(ch){
+   ch.addEventListener('click',function(){setTimeout(aplicar,0);});});
+ var vt=document.getElementById('ver-todos-artigos');
+ if(vt)vt.addEventListener('click',function(){setTimeout(aplicar,0);});
+})();
+</script>
+<!-- SELOS-FILTROS-FIM -->
 </body>
 </html>
