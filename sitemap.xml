@@ -483,4 +483,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://amiloidosecardiaca.com.br/encaminhamento/"/>
     <lastmod>2026-12-30</lastmod>
   </url>
+  <url>
+    <loc>https://amiloidosecardiaca.com.br/acesso-sus/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://amiloidosecardiaca.com.br/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amiloidosecardiaca.com.br/en/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amiloidosecardiaca.com.br/es/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amiloidosecardiaca.com.br/acesso-sus/"/>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amiloidosecardiaca.com.br/en/acesso-sus/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://amiloidosecardiaca.com.br/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amiloidosecardiaca.com.br/en/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amiloidosecardiaca.com.br/es/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amiloidosecardiaca.com.br/acesso-sus/"/>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amiloidosecardiaca.com.br/es/acesso-sus/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://amiloidosecardiaca.com.br/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amiloidosecardiaca.com.br/en/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amiloidosecardiaca.com.br/es/acesso-sus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amiloidosecardiaca.com.br/acesso-sus/"/>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>
