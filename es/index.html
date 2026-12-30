@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f5f0;--surface:#fff;--surface2:#eef3f1;--ink:#14201e;--muted:#52645f;--line:#dde3df;--teal:#0e4f4a;--teal-soft:#e3efec;--wa:#1faa55;--amber-bg:#fdf3e0;--radius:18px;--shadow:0 8px 24px rgba(14,79,74,.10)}
+:root{--bg:#f7f5f0;--surface:#fff;--surface2:#eef3f1;--ink:#14201e;--muted:#52645f;--line:#dde3df;--teal:#0e4f4a;--teal-soft:#e3efec;--wa:#0f7a3d;--amber-bg:#fdf3e0;--radius:18px;--shadow:0 8px 24px rgba(14,79,74,.10)}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1716;--surface:#16211f;--surface2:#1a2926;--ink:#eef4f2;--muted:#a7bab5;--line:#2a3d39;--teal:#3ec9bb;--teal-soft:#1d3531;--amber-bg:#2e2412;--shadow:0 8px 24px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}html{scroll-padding-top:90px}
 body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
@@ -30,7 +30,7 @@ a{color:var(--teal)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
 .top-cta{display:inline-flex;align-items:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;min-height:40px}
 @media(prefers-color-scheme:dark){.top-cta{background:#147a70}}
 .lang-switch{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--teal);border-radius:999px;padding:3px 6px;font-size:13px;font-weight:600}
-.lang-switch a{color:var(--muted);text-decoration:none;padding:3px 7px;border-radius:999px}
+.lang-switch a{color:var(--muted);text-decoration:none;padding:7px 8px;border-radius:999px}
 .lang-switch a[aria-current="true"]{color:var(--teal);font-weight:800;background:var(--teal-soft)}
 .lang-switch .sep{color:var(--muted);opacity:.6}
 .booking-strip{border-bottom:1px solid var(--line)}.newsletter-top-wrap{padding-top:10px}.newsletter-top{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--teal);color:var(--teal);background:var(--surface);text-decoration:none;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;min-height:40px}.newsletter-top svg{width:18px;height:18px;flex:0 0 18px}.strip-in{display:flex;justify-content:flex-end;padding:5px 0 6px}
@@ -368,7 +368,7 @@ setButtons();
 <div class="qt-card" id="quick-take" role="region" aria-label="Quick Take">
 <div class="qt-top"><span class="qt-badge">▶ QUICK TAKE</span><span class="qt-dur">audio · 2–3 min</span></div>
 <h3>Los artículos de la semana en audio</h3>
-<p>21 a 27/12/2026 · 7 artículos nuevos: ATTR hereditaria, PET, hierro y plasmocitos en la AL, nuevo trazador y el retraso diagnóstico en el mundo real.</p>
+<p>28/12/2026 a 03/01/2027 · 1 informe nuevo + lo esencial de la semana anterior: el retraso diagnóstico del IQVIA, válvulas en la ATTR-CM, ATTR hereditaria, PET y la AL en tres frentes.</p>
 <div class="qt-btns">
 <button class="qt-btn main" id="qt-listen" type="button">▶ Escuchar ahora</button>
 <button class="qt-btn" id="qt-pause" type="button" disabled>Pausar</button>
@@ -379,7 +379,7 @@ setButtons();
 <script>
 (function(){
 "use strict";
-var LANG="es",PREFIX="es",TEXT="Quick Take de la semana, del 21 al 27 de diciembre. Siete artículos nuevos, lo esencial de cada uno. En la ATTR hereditaria, una variante rara, la A117S, mostró en Taiwán polineuropatía, disautonomía y cardiomiopatía en el 90 por ciento de los casos. Y cuando la gammagrafía ósea es negativa, el PET con flutemetamol puede cerrar el diagnóstico, recordando que ese trazador aún no está disponible en Brasil. En la amiloidosis AL, tres frentes: la deficiencia de hierro es frecuente, pero la prevalencia cambia según la definición, y el valor pronóstico aún es preliminar. Hasta los plasmocitos no malignos cambian en la AL, y vuelven al perfil saludable con el tratamiento. Y la revisión del grupo Yang organiza la AL cardíaca como síndrome propio de insuficiencia cardíaca, del diagnóstico al pronóstico. En imagen, un nuevo trazador de PET fue diseñado para reconocer selectivamente los depósitos de amiloidosis AL en el corazón. Y en el mundo real, Alemania y España muestran el tamaño del retraso: diagnóstico en 7 meses en un país, 24 en el otro. El hilo de la semana: diagnosticar más temprano sigue siendo la intervención que más cambia el destino. Los resúmenes completos, con enlace a cada fuente, están en la página de artículos en portugués.";
+var LANG="es",PREFIX="es",TEXT="Quick Take de la semana, del 28 de diciembre al 3 de enero. Un informe nuevo y lo esencial de la semana anterior. El informe del Instituto IQVIA, financiado por Pfizer, analizó a 39.359 personas con ATTR-CM en Estados Unidos entre 2019 y 2025: el diagnóstico aún lleva de 2,2 a 8,2 años y pasa, en promedio, por 21 profesionales de salud. Y Spaccavento y colegas muestran que la insuficiencia mitral y la estenosis aórtica moderadas o graves marcan peor pronóstico en la ATTR-CM. De la semana anterior, lo que sigue valiendo: en la ATTR hereditaria, la variante A117S causó enfermedad de nervios y corazón en el 90 por ciento de los casos en Taiwán, y el PET con flutemetamol puede ayudar cuando la gammagrafía es negativa, recordando que ese trazador aún no está disponible en Brasil. En la AL, la deficiencia de hierro es frecuente, hasta los plasmocitos no malignos cambian y vuelven a la normalidad con el tratamiento, y un nuevo trazador de PET reconoce selectivamente los depósitos AL. El hilo de la semana: diagnosticar más temprano sigue siendo la intervención que más cambia el destino. Los resúmenes completos, con enlace a cada fuente, están en la página de artículos en portugués.";
 var listenBtn=document.getElementById('qt-listen'),pauseBtn=document.getElementById('qt-pause'),stopBtn=document.getElementById('qt-stop');
 var synth=window.speechSynthesis||null,speaking=false,paused=false,chunks=[],idx=0;
 function setButtons(){listenBtn.disabled=speaking;pauseBtn.disabled=!speaking;stopBtn.disabled=!speaking;pauseBtn.textContent=paused?"Continuar":"Pausar";}
