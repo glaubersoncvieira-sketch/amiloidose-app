@@ -418,4 +418,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://amiloidosecardiaca.com.br/sobre/"/>
     <lastmod>2026-12-28</lastmod>
   </url>
+  <url>
+    <loc>https://amiloidosecardiaca.com.br/links/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://amiloidosecardiaca.com.br/links/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amiloidosecardiaca.com.br/en/links/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amiloidosecardiaca.com.br/es/links/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amiloidosecardiaca.com.br/links/"/>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amiloidosecardiaca.com.br/en/links/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://amiloidosecardiaca.com.br/links/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amiloidosecardiaca.com.br/en/links/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amiloidosecardiaca.com.br/es/links/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amiloidosecardiaca.com.br/links/"/>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amiloidosecardiaca.com.br/es/links/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://amiloidosecardiaca.com.br/links/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amiloidosecardiaca.com.br/en/links/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://amiloidosecardiaca.com.br/es/links/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amiloidosecardiaca.com.br/links/"/>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>
