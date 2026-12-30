@@ -1549,18 +1549,35 @@ setButtons();
         <a class="btn btn-wa" style="margin-top:14px;width:100%;background:#fff;color:#0a3a37" href="https://wa.me/5531992963495?text=Ol%C3%A1%2C%20Dr.%20Glauberson%2C%20sou%20m%C3%A9dico(a)%20e%20gostaria%20de%20uma%20segunda%20opini%C3%A3o%20sobre%20um%20caso%20de%20amiloidose.%20Resumo%20do%20caso%3A%20" target="_blank" rel="noopener">Pedir segunda opinião no WhatsApp</a>
         <p style="font-size:14px;margin-top:10px">WhatsApp pessoal: (31) 99296-3495 • Uso exclusivo para dúvidas — agendamento é só pelo (31) 3286-7976.</p>
       </div>
-      <div class="card">
-        <h3>Checklist rápido de encaminhamento</h3>
-        <ul class="clean">
-          <li>Ecocardiograma com espessura parietal, strain e padrão restritivo</li>
-          <li>NT-proBNP, troponina, função renal e proteinúria de 24h</li>
-          <li>Imunofixação sérica e urinária + cadeias leves livres</li>
-          <li>Ressonância cardíaca e cintilografia óssea, se já realizadas</li>
-          <li>Biópsia com vermelho Congo e tipagem, quando houver</li>
-          <li>Teste genético TTR, em caso de ATTR confirmada</li>
-        </ul>
-        <p style="margin-top:12px">Com esses exames em mãos, a segunda opinião fica objetiva e a conduta pode ser definida já na primeira conversa.</p>
-      </div>
+      <!-- KIT-ENCAMINHAMENTO-INICIO: cartão do kit de encaminhamento para colegas (preservar na rotina diária) -->
+<div class="card">
+<span class="tag">Para colegas médicos · Novo</span>
+<h3>Kit de encaminhamento: suspeita de amiloidose cardíaca</h3>
+<p>Quando suspeitar, sinais de alerta por especialidade, armadilhas frequentes e exames a juntar antes de encaminhar — sem atrasar o diagnóstico. Inclui resumo de 1 página em PDF para circular entre colegas.</p>
+<ul class="clean">
+<li>Combinações que aumentam a suspeita (coração + túnel do carpo, neuropatia, proteinúria…)</li>
+<li>Cadeias leves livres + imunofixação sérica e urinária: essenciais para excluir AL</li>
+<li>AL suspeita é urgência hematológica — não aguardar a fila da cardiologia</li>
+</ul>
+<p style="margin-top:14px"><a href="/encaminhamento/" style="font-weight:800;color:var(--teal);text-decoration:none">Abrir o kit de encaminhamento &gt;</a></p>
+<p style="margin-top:8px"><a href="/downloads/kit-encaminhamento-amiloidose.b64.txt" data-pdf-download="kit-encaminhamento-amiloidose.pdf" download="kit-encaminhamento-amiloidose.pdf" style="font-weight:700;color:var(--teal)">Baixar o resumo em PDF (1 página)</a></p>
+</div>
+<script>
+document.querySelectorAll('a[data-pdf-download]').forEach(function(dl){
+ dl.addEventListener('click',function(e){
+  e.preventDefault(); var label=dl.textContent; dl.textContent='…';
+  fetch(dl.getAttribute('href')).then(function(r){return r.text()}).then(function(t){
+   var bin=atob(t.trim()), bytes=new Uint8Array(bin.length);
+   for(var k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+   var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+   var a=document.createElement('a'); a.href=url; a.download=dl.getAttribute('data-pdf-download');
+   document.body.appendChild(a); a.click(); a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url)},4000); dl.textContent=label;
+  }).catch(function(){dl.textContent=label; window.location.href=dl.getAttribute('href');});
+ });
+});
+</script>
+<!-- KIT-ENCAMINHAMENTO-FIM -->
     </div>
   </div></section>
 
