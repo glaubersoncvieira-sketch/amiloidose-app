@@ -505,6 +505,53 @@ document.querySelectorAll('a[data-pdf-download]').forEach(function(dl){
 <!-- ESTUDOS-CLINICOS-FIM -->
 
 
+<!-- ONDE-ATENDO-INICIO: Where I see patients section (preserve in the daily routine) -->
+<style>
+#onde-atendo .oa-intro{font-size:16.5px;line-height:1.55;color:var(--muted);margin:0 0 18px}
+#onde-atendo .oa-grid{display:grid;gap:14px}
+@media(min-width:700px){#onde-atendo .oa-grid{grid-template-columns:1fr 1fr}}
+#onde-atendo .card{display:flex;flex-direction:column}
+#onde-atendo .card .tag{align-self:flex-start}
+#onde-atendo .tag.red{background:#fdecea;color:#8f1d14}
+#onde-atendo .card p{font-size:16px;line-height:1.55;margin:0 0 8px}
+#onde-atendo .card .oa-addr{color:var(--muted)}
+#onde-atendo .btn{margin-top:auto;width:100%;min-height:52px;font-weight:800;font-size:16px;flex:none;min-width:0;white-space:normal}
+#onde-atendo .btn-red{background:#b42318;color:#fff}
+#onde-atendo .btn-tel{background:#102a43;color:#fff}
+#onde-atendo .btn:focus-visible{outline:3px solid #102a43;outline-offset:2px}
+#onde-atendo .oa-cred{margin:20px 0 0;font-size:14px;line-height:1.55;color:var(--muted);border-top:3px solid #c0392b;padding-top:14px}
+#onde-atendo .oa-note{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+</style>
+<section id="onde-atendo"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">In-person and online visits</p>
+<h2>Where I see patients</h2></div>
+<p class="oa-intro">Each location has its own booking route. Choose the one that fits you:</p>
+<div class="oa-grid">
+<div class="card"><span class="tag">Book on WhatsApp</span>
+<h3>Clínica Naicce</h3>
+<p class="oa-addr">R. da Paisagem, 240, Room 403<br>Vila da Serra, Nova Lima/MG, Brazil</p>
+<p>Monday and Wednesday mornings.</p>
+<a class="btn btn-wa" href="https://wa.me/553132867976" target="_blank" rel="noopener">Book on WhatsApp — +55 31 3286-7976</a></div>
+<div class="card"><span class="tag red">Biocor Rede D'Or</span>
+<h3>Biocor Rede D'Or</h3>
+<p class="oa-addr">Centro Médico Biocor<br>Nova Lima/MG, Brazil</p>
+<p>Visits at Biocor, booked through the Rede D'Or profile.</p>
+<a class="btn btn-red" href="https://www.rededorsaoluiz.com.br/encontre-um-medico/perfil/glauberson-cardoso-vieira" target="_blank" rel="noopener">Book a visit — Rede D'Or profile</a></div>
+<div class="card"><span class="tag">IPSEMG beneficiaries</span>
+<h3>IPSEMG/HGIP</h3>
+<p class="oa-addr">Hospital Governador Israel Pinheiro (HGIP)<br>Belo Horizonte/MG, Brazil</p>
+<p>IPSEMG beneficiaries: to book, call <strong>+55 31 3237-2109</strong>.</p>
+<a class="btn btn-tel" href="tel:+553132372109">Call — +55 31 3237-2109</a></div>
+<div class="card"><span class="tag">Outside Belo Horizonte</span>
+<h3>Online visits</h3>
+<p>If you are outside Belo Horizonte, you may arrange an online visit through Dr. Glauberson's personal WhatsApp.</p>
+<a class="btn btn-wa" href="https://wa.me/5531992963495" target="_blank" rel="noopener">Arrange on WhatsApp — +55 31 99296-3495</a></div>
+</div>
+<p class="oa-cred">Glauberson Cardoso Vieira — MÉDICO — CRM-MG 30.939 · Cardiologia RQE 7.753 · Medicina Intensiva RQE 32.723<br>Cardiologist and intensivist — field of practice: cardiac amyloidosis</p>
+<p class="oa-note">These channels are for booking a visit. In an emergency, go to the nearest emergency department.</p>
+</div></section>
+<!-- ONDE-ATENDO-FIM -->
+
 <section id="contato"><div class="wrap">
 <p class="eyebrow">In-person visit</p><h2>Contact and booking</h2>
 <div class="card"><h3 style="margin-top:0">Booking — Clínica Naicce</h3><p>Naicce — Center for Integrated Care of Congenital and Structural Heart Disease</p>

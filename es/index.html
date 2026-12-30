@@ -505,6 +505,53 @@ document.querySelectorAll('a[data-pdf-download]').forEach(function(dl){
 <!-- ESTUDOS-CLINICOS-FIM -->
 
 
+<!-- ONDE-ATENDO-INICIO: sección Dónde atiendo (preservar en la rutina diaria) -->
+<style>
+#onde-atendo .oa-intro{font-size:16.5px;line-height:1.55;color:var(--muted);margin:0 0 18px}
+#onde-atendo .oa-grid{display:grid;gap:14px}
+@media(min-width:700px){#onde-atendo .oa-grid{grid-template-columns:1fr 1fr}}
+#onde-atendo .card{display:flex;flex-direction:column}
+#onde-atendo .card .tag{align-self:flex-start}
+#onde-atendo .tag.red{background:#fdecea;color:#8f1d14}
+#onde-atendo .card p{font-size:16px;line-height:1.55;margin:0 0 8px}
+#onde-atendo .card .oa-addr{color:var(--muted)}
+#onde-atendo .btn{margin-top:auto;width:100%;min-height:52px;font-weight:800;font-size:16px;flex:none;min-width:0;white-space:normal}
+#onde-atendo .btn-red{background:#b42318;color:#fff}
+#onde-atendo .btn-tel{background:#102a43;color:#fff}
+#onde-atendo .btn:focus-visible{outline:3px solid #102a43;outline-offset:2px}
+#onde-atendo .oa-cred{margin:20px 0 0;font-size:14px;line-height:1.55;color:var(--muted);border-top:3px solid #c0392b;padding-top:14px}
+#onde-atendo .oa-note{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+</style>
+<section id="onde-atendo"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Consulta presencial y en línea</p>
+<h2>Dónde atiendo</h2></div>
+<p class="oa-intro">Cada lugar tiene su propio agendamiento. Elija el camino que le conviene:</p>
+<div class="oa-grid">
+<div class="card"><span class="tag">Agendar por WhatsApp</span>
+<h3>Clínica Naicce</h3>
+<p class="oa-addr">R. da Paisagem, 240, Sala 403<br>Vila da Serra, Nova Lima/MG, Brasil</p>
+<p>Lunes y miércoles por la mañana.</p>
+<a class="btn btn-wa" href="https://wa.me/553132867976" target="_blank" rel="noopener">Agendar por WhatsApp — +55 31 3286-7976</a></div>
+<div class="card"><span class="tag red">Biocor Rede D'Or</span>
+<h3>Biocor Rede D'Or</h3>
+<p class="oa-addr">Centro Médico Biocor<br>Nova Lima/MG, Brasil</p>
+<p>Atención en el Biocor, con agendamiento por el perfil en Rede D'Or.</p>
+<a class="btn btn-red" href="https://www.rededorsaoluiz.com.br/encontre-um-medico/perfil/glauberson-cardoso-vieira" target="_blank" rel="noopener">Agendar consulta — perfil en Rede D'Or</a></div>
+<div class="card"><span class="tag">Beneficiarios del IPSEMG</span>
+<h3>IPSEMG/HGIP</h3>
+<p class="oa-addr">Hospital Governador Israel Pinheiro (HGIP)<br>Belo Horizonte/MG, Brasil</p>
+<p>Beneficiarios del IPSEMG: para agendar, llame al <strong>+55 31 3237-2109</strong>.</p>
+<a class="btn btn-tel" href="tel:+553132372109">Llamar — +55 31 3237-2109</a></div>
+<div class="card"><span class="tag">Fuera de Belo Horizonte</span>
+<h3>Atención en línea</h3>
+<p>Quien está fuera de Belo Horizonte puede acordar atención en línea por el WhatsApp personal.</p>
+<a class="btn btn-wa" href="https://wa.me/5531992963495" target="_blank" rel="noopener">Acordar por WhatsApp — +55 31 99296-3495</a></div>
+</div>
+<p class="oa-cred">Glauberson Cardoso Vieira — MÉDICO — CRM-MG 30.939 · Cardiologia RQE 7.753 · Medicina Intensiva RQE 32.723<br>Cardiólogo e intensivista — área de actuación: amiloidosis cardíaca</p>
+<p class="oa-note">Estos canales son para agendar consulta. En una urgencia, busque el servicio de urgencias más cercano.</p>
+</div></section>
+<!-- ONDE-ATENDO-FIM -->
+
 <section id="contato"><div class="wrap">
 <p class="eyebrow">Consulta presencial</p><h2>Contacto y agendamiento</h2>
 <div class="card"><h3 style="margin-top:0">Agendamiento — Clínica Naicce</h3><p>Naicce — Núcleo de Asistencia Integrada a la Cardiopatía Congénita y Estructural</p>
