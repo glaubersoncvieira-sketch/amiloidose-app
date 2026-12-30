@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f5f0;--surface:#fff;--surface2:#eef3f1;--ink:#14201e;--muted:#52645f;--line:#dde3df;--teal:#0e4f4a;--teal-soft:#e3efec;--wa:#1faa55;--amber-bg:#fdf3e0;--radius:18px;--shadow:0 8px 24px rgba(14,79,74,.10)}
+:root{--bg:#f7f5f0;--surface:#fff;--surface2:#eef3f1;--ink:#14201e;--muted:#52645f;--line:#dde3df;--teal:#0e4f4a;--teal-soft:#e3efec;--wa:#0f7a3d;--amber-bg:#fdf3e0;--radius:18px;--shadow:0 8px 24px rgba(14,79,74,.10)}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1716;--surface:#16211f;--surface2:#1a2926;--ink:#eef4f2;--muted:#a7bab5;--line:#2a3d39;--teal:#3ec9bb;--teal-soft:#1d3531;--amber-bg:#2e2412;--shadow:0 8px 24px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}html{scroll-padding-top:90px}
 body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
@@ -30,7 +30,7 @@ a{color:var(--teal)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
 .top-cta{display:inline-flex;align-items:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;min-height:40px}
 @media(prefers-color-scheme:dark){.top-cta{background:#147a70}}
 .lang-switch{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--teal);border-radius:999px;padding:3px 6px;font-size:13px;font-weight:600}
-.lang-switch a{color:var(--muted);text-decoration:none;padding:3px 7px;border-radius:999px}
+.lang-switch a{color:var(--muted);text-decoration:none;padding:7px 8px;border-radius:999px}
 .lang-switch a[aria-current="true"]{color:var(--teal);font-weight:800;background:var(--teal-soft)}
 .lang-switch .sep{color:var(--muted);opacity:.6}
 .booking-strip{border-bottom:1px solid var(--line)}.newsletter-top-wrap{padding-top:10px}.newsletter-top{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--teal);color:var(--teal);background:var(--surface);text-decoration:none;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;min-height:40px}.newsletter-top svg{width:18px;height:18px;flex:0 0 18px}.strip-in{display:flex;justify-content:flex-end;padding:5px 0 6px}
@@ -368,7 +368,7 @@ setButtons();
 <div class="qt-card" id="quick-take" role="region" aria-label="Quick Take">
 <div class="qt-top"><span class="qt-badge">▶ QUICK TAKE</span><span class="qt-dur">audio · 2–3 min</span></div>
 <h3>This week's articles in audio</h3>
-<p>Dec 21–27, 2026 · 7 new articles: hereditary ATTR, PET imaging, iron and plasma cells in AL, a new tracer, and diagnostic delay in the real world.</p>
+<p>Dec 28, 2026–Jan 3, 2027 · 1 new report + last week's essentials: the IQVIA diagnostic delay, valves in ATTR-CM, hereditary ATTR, PET imaging and AL on three fronts.</p>
 <div class="qt-btns">
 <button class="qt-btn main" id="qt-listen" type="button">▶ Listen now</button>
 <button class="qt-btn" id="qt-pause" type="button" disabled>Pause</button>
@@ -379,7 +379,7 @@ setButtons();
 <script>
 (function(){
 "use strict";
-var LANG="en",PREFIX="en",TEXT="Quick Take of the week, December 21 to 27. Seven new articles, the essentials of each one. In hereditary ATTR, a rare variant, A117S, showed polyneuropathy, dysautonomia and cardiomyopathy in 90 percent of cases in Taiwan. And when bone scintigraphy is negative, flutemetamol PET may close the diagnosis, keeping in mind that this tracer is not yet available in Brazil. In AL amyloidosis, three fronts: iron deficiency is frequent, but prevalence changes with the definition used, and its prognostic value is still preliminary. Even non-malignant plasma cells change in AL, and return to a healthy profile with treatment. And the Yang group review organizes cardiac AL as its own heart failure syndrome, from diagnosis to prognosis. In imaging, a new PET tracer was designed to selectively recognize AL amyloid deposits in the heart. And in the real world, Germany and Spain show the size of the delay: diagnosis in 7 months in one country, 24 in the other. The thread of the week: diagnosing earlier remains the intervention that most changes the outcome. The full summaries, with a link to each source, are on the Portuguese articles page.";
+var LANG="en",PREFIX="en",TEXT="Quick Take of the week, December 28 to January 3. One new report and last week's essentials. The IQVIA Institute report, funded by Pfizer, analysed 39,359 people with ATTR-CM in the United States between 2019 and 2025: diagnosis still takes 2.2 to 8.2 years and passes through an average of 21 healthcare professionals. And Spaccavento and colleagues show that moderate or severe mitral regurgitation and aortic stenosis mark a worse prognosis in ATTR-CM. From last week, what still matters: in hereditary ATTR, the A117S variant caused nerve and heart disease in 90 percent of cases in Taiwan, and flutemetamol PET may help when scintigraphy is negative, keeping in mind that this tracer is not yet available in Brazil. In AL, iron deficiency is frequent, even non-malignant plasma cells change and return to normal with treatment, and a new PET tracer selectively recognises AL deposits. The thread of the week: diagnosing earlier remains the intervention that most changes the outcome. The full summaries, with a link to each source, are on the Portuguese articles page.";
 var listenBtn=document.getElementById('qt-listen'),pauseBtn=document.getElementById('qt-pause'),stopBtn=document.getElementById('qt-stop');
 var synth=window.speechSynthesis||null,speaking=false,paused=false,chunks=[],idx=0;
 function setButtons(){listenBtn.disabled=speaking;pauseBtn.disabled=!speaking;stopBtn.disabled=!speaking;pauseBtn.textContent=paused?"Resume":"Pause";}
