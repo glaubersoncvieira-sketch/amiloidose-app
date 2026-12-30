@@ -442,6 +442,38 @@ setButtons();
 <!-- DESAFIO-IMAGEM-FIM -->
 </section>
 <!-- CASO-MES-FIM -->
+<!-- KIT-ENCAMINHAMENTO-INICIO: tarjeta del kit de derivación para colegas (preservar en la rutina diaria) -->
+<section id="encaminhamento"><div class="wrap">
+<div class="card">
+<span class="tag">Para colegas médicos · Nuevo</span>
+<h3>Kit de derivación: sospecha de amiloidosis cardíaca</h3>
+<p>Cuándo sospechar, señales de alerta por especialidad, trampas frecuentes y exámenes a reunir antes de derivar — sin retrasar el diagnóstico. Incluye resumen de 1 página en PDF para circular entre colegas.</p>
+<ul class="clean">
+<li>Combinaciones que aumentan la sospecha (corazón + túnel carpiano, neuropatía, proteinuria…)</li>
+<li>Cadenas ligeras libres + inmunofijación sérica y urinaria: esenciales para excluir AL</li>
+<li>La sospecha de AL es urgencia hematológica — no esperar la fila de cardiología</li>
+</ul>
+<p style="margin-top:14px"><a href="/es/encaminhamento/" style="font-weight:800;color:var(--teal);text-decoration:none">Abrir el kit de derivación &gt;</a></p>
+<p style="margin-top:8px"><a href="/downloads/kit-derivacion-amiloidosis.b64.txt" data-pdf-download="kit-derivacion-amiloidosis.pdf" download="kit-derivacion-amiloidosis.pdf" style="font-weight:700;color:var(--teal)">Descargar el resumen en PDF (1 página)</a></p>
+</div>
+</div></section>
+<script>
+document.querySelectorAll('a[data-pdf-download]').forEach(function(dl){
+ dl.addEventListener('click',function(e){
+  e.preventDefault(); var label=dl.textContent; dl.textContent='…';
+  fetch(dl.getAttribute('href')).then(function(r){return r.text()}).then(function(t){
+   var bin=atob(t.trim()), bytes=new Uint8Array(bin.length);
+   for(var k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+   var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+   var a=document.createElement('a'); a.href=url; a.download=dl.getAttribute('data-pdf-download');
+   document.body.appendChild(a); a.click(); a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url)},4000); dl.textContent=label;
+  }).catch(function(){dl.textContent=label; window.location.href=dl.getAttribute('href');});
+ });
+});
+</script>
+<!-- KIT-ENCAMINHAMENTO-FIM -->
+
 
 <!-- HQ-SERIE-INICIO: cartão da série HQ ES (preservar na rotina diária) -->
 <section id="hq"><div class="wrap">
