@@ -442,6 +442,38 @@ setButtons();
 <!-- DESAFIO-IMAGEM-FIM -->
 </section>
 <!-- CASO-MES-FIM -->
+<!-- KIT-ENCAMINHAMENTO-INICIO: referral kit card for colleagues (preserve in daily routine) -->
+<section id="encaminhamento"><div class="wrap">
+<div class="card">
+<span class="tag">For fellow physicians · New</span>
+<h3>Referral kit: suspected cardiac amyloidosis</h3>
+<p>When to suspect it, red flags by specialty, frequent pitfalls and tests to gather before referring — without delaying the diagnosis. Includes a 1-page PDF summary to share with colleagues.</p>
+<ul class="clean">
+<li>Combinations that raise suspicion (heart + carpal tunnel, neuropathy, proteinuria…)</li>
+<li>Serum free light chains + serum and urine immunofixation: essential to exclude AL</li>
+<li>Suspected AL is a hematology emergency — do not wait in the cardiology queue</li>
+</ul>
+<p style="margin-top:14px"><a href="/en/encaminhamento/" style="font-weight:800;color:var(--teal);text-decoration:none">Open the referral kit &gt;</a></p>
+<p style="margin-top:8px"><a href="/downloads/referral-kit-amyloidosis.b64.txt" data-pdf-download="referral-kit-amyloidosis.pdf" download="referral-kit-amyloidosis.pdf" style="font-weight:700;color:var(--teal)">Download the PDF summary (1 page)</a></p>
+</div>
+</div></section>
+<script>
+document.querySelectorAll('a[data-pdf-download]').forEach(function(dl){
+ dl.addEventListener('click',function(e){
+  e.preventDefault(); var label=dl.textContent; dl.textContent='…';
+  fetch(dl.getAttribute('href')).then(function(r){return r.text()}).then(function(t){
+   var bin=atob(t.trim()), bytes=new Uint8Array(bin.length);
+   for(var k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+   var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+   var a=document.createElement('a'); a.href=url; a.download=dl.getAttribute('data-pdf-download');
+   document.body.appendChild(a); a.click(); a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url)},4000); dl.textContent=label;
+  }).catch(function(){dl.textContent=label; window.location.href=dl.getAttribute('href');});
+ });
+});
+</script>
+<!-- KIT-ENCAMINHAMENTO-FIM -->
+
 
 <!-- HQ-SERIE-INICIO: cartão da série HQ EN (preservar na rotina diária) -->
 <section id="hq"><div class="wrap">
