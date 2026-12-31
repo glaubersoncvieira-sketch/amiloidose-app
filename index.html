@@ -496,6 +496,138 @@ a.pdf-download{display:block;text-align:center;padding:13px 18px;border:2px soli
 <link rel="canonical" href="https://amiloidosecardiaca.com.br/">
 </head>
 <body>
+<!-- FELIZ-ANO-NOVO-2027-INICIO faixa temporaria, expira 01/01/2027 23:59 America/Sao_Paulo -->
+<style>
+.fan-faixa{position:relative;overflow:hidden;background:radial-gradient(120% 220% at 50% 115%,#123a7d 0%,#0a2a5e 45%,#050f2a 100%);color:#fff;text-align:center;padding:16px 48px 15px;font-family:inherit;border-bottom:3px solid #c81e2d;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fan-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fan-texto{position:relative;z-index:1;margin:0;line-height:1.35;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,20,.9),0 0 22px rgba(0,0,30,.65)}
+.fan-titulo{display:block;font-size:clamp(1.2rem,4.8vw,1.65rem);font-weight:800;letter-spacing:.02em;color:#ffd76a}
+.fan-sub{display:block;font-size:clamp(.92rem,3.4vw,1.05rem);color:#eaf2ff}
+.fan-dica{display:block;margin-top:3px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(220,235,255,.78)}
+.fan-fechar{position:absolute;top:6px;right:8px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.fan-fechar:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+</style>
+<div class="fan-faixa" id="fan-faixa" role="region" aria-label="Feliz Ano Novo 2027!">
+<canvas class="fan-canvas" id="fan-canvas" aria-hidden="true"></canvas>
+<p class="fan-texto"><span class="fan-titulo">Feliz Ano Novo 2027!</span><span class="fan-sub">Que Deus traga sempre mais luz para nós.</span><span class="fan-dica">✦ toque para mais fogos ✦</span></p>
+<button class="fan-fechar" type="button" id="fan-fechar" aria-label="Fechar aviso de Ano Novo">&times;</button>
+</div>
+<script>
+(function(){
+var fim=new Date('2027-01-02T02:59:59Z'),el=document.getElementById('fan-faixa');
+if(!el)return;var fechado=false;try{fechado=sessionStorage.getItem('fan2027-fechado')==='1'}catch(e){}
+if(fechado||new Date()>fim){el.remove();return}
+var cv=document.getElementById('fan-canvas'),ctx=cv.getContext('2d');
+var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* paletas realistas: [nucleo claro, cor, ponta] */
+var PALETAS=[['#fff6d8','#ffd76a','#ff9d2e'],['#ffe9e9','#ff5964','#c81e2d'],
+ ['#e8f6ff','#7cc7ff','#2e7bff'],['#eaffef','#7dff9a','#1faa55'],
+ ['#f3e8ff','#c39bff','#7b2eff'],['#ffffff','#f2f6ff','#bcd2ff'],
+ ['#fff0f6','#ffb3d9','#ff4fa3']];
+var foguetes=[],particulas=[],fumaca=[],agendados=[],W=0,H=0,rodando=false,ultimo=0,proximoAuto=0,visivel=true;
+var MAX_FOGUETES=12,MAX_PARTICULAS=650,MAX_FUMACA=22;
+function tamanho(){var r=el.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+ W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ if(reduz)desenhoEstatico();}
+function paleta(){return PALETAS[(Math.random()*PALETAS.length)|0];}
+function lancar(x){if(foguetes.length>=MAX_FOGUETES)return;
+ foguetes.push({x:(x==null?W*(.07+Math.random()*.86):x),y:H+4,
+  vx:(Math.random()-.5)*.35,vy:-(H*.016+Math.random()*H*.006),
+  alvo:H*(.16+Math.random()*.42),pal:paleta(),fase:Math.random()*6.283});}
+function faisca(x,y,pal,vel,vida,queda,arrasto,tam){
+ if(particulas.length>=MAX_PARTICULAS)return;
+ particulas.push({x:x,y:y,px:x,py:y,vx:vel[0],vy:vel[1],vida:vida,vidaMax:vida,
+  queda:queda,arrasto:arrasto,tam:tam,pal:pal,cintila:Math.random()*6.283});}
+function estourar(f,tipo){
+ tipo=tipo||['esfera','esfera','salgueiro','anel','dupla'][(Math.random()*5)|0];
+ var i,a,s;
+ /* clarão inicial + fumaça sutil */
+ if(fumaca.length<MAX_FUMACA)fumaca.push({x:f.x,y:f.y,r:6+Math.random()*6,vida:1});
+ if(tipo==='anel'){var n=44;
+  for(i=0;i<n;i++){a=i/n*6.283;s=1.55+Math.random()*.08;
+   faisca(f.x,f.y,f.pal,[Math.cos(a)*s,Math.sin(a)*s],.9+Math.random()*.3,.012,.982,1.5);}}
+ else if(tipo==='salgueiro'){var n2=70; /* choro dourado: queda lenta, vida longa */
+  for(i=0;i<n2;i++){a=Math.random()*6.283;s=.5+Math.random()*1.15;
+   faisca(f.x,f.y,PALETAS[0],[Math.cos(a)*s,Math.sin(a)*s-.25],1.6+Math.random()*.9,.03,.965,1.35);}}
+ else{var n3=tipo==='dupla'?52:78; /* esfera cheia, muitas partículas finas */
+  for(i=0;i<n3;i++){a=Math.random()*6.283;s=Math.pow(Math.random(),.55)*2.15;
+   faisca(f.x,f.y,f.pal,[Math.cos(a)*s,Math.sin(a)*s-.3],.85+Math.random()*.75,.02,.978,1.45);}
+  if(tipo==='dupla')agendados.push({em:performance.now()+260+Math.random()*180,
+   f:{x:f.x,y:f.y,pal:paleta()},tipo:'esfera'});}}
+function passo(t){if(!rodando)return;var dt=Math.min(50,t-ultimo||16)/16;ultimo=t;
+ /* fade dos rastros: apaga parcialmente o quadro anterior */
+ ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=.20;
+ ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter';
+ if(t>=proximoAuto){lancar();if(Math.random()<.35)lancar();proximoAuto=t+750+Math.random()*750;}
+ for(var q=agendados.length-1;q>=0;q--)if(t>=agendados[q].em){
+  estourar(agendados[q].f,agendados[q].tipo);agendados.splice(q,1);}
+ for(var i=foguetes.length-1;i>=0;i--){var f=foguetes[i];
+  f.fase+=.55*dt;f.x+=(f.vx+Math.sin(f.fase)*.22)*dt;f.y+=f.vy*dt;f.vy+=.055*dt;
+  /* rastro luminoso com faíscas caindo */
+  for(var k=0;k<2;k++)faisca(f.x+(Math.random()-.5)*2,f.y+3,PALETAS[0],
+   [(Math.random()-.5)*.35,.45+Math.random()*.7],.32+Math.random()*.25,.02,.96,1.05);
+  var tremor=.75+Math.random()*.45;
+  ctx.globalAlpha=.28;ctx.fillStyle=f.pal[1];
+  ctx.beginPath();ctx.arc(f.x,f.y,5.2*tremor,0,6.283);ctx.fill();
+  ctx.globalAlpha=.98;ctx.fillStyle='#fff8e6';
+  ctx.beginPath();ctx.arc(f.x,f.y,2*tremor,0,6.283);ctx.fill();
+  if(f.y<=f.alvo||f.vy>-1.1){estourar(f);foguetes.splice(i,1);}}
+ for(var m=fumaca.length-1;m>=0;m--){var s2=fumaca[m];s2.r+=.32*dt;s2.y-=.07*dt;s2.vida-=.008*dt;
+  if(s2.vida<=0){fumaca.splice(m,1);continue}
+  ctx.globalCompositeOperation='source-over';
+  ctx.globalAlpha=.05*s2.vida;ctx.fillStyle='#cfd9e8';
+  ctx.beginPath();ctx.arc(s2.x,s2.y,s2.r,0,6.283);ctx.fill();
+  ctx.globalCompositeOperation='lighter';}
+ for(var j=particulas.length-1;j>=0;j--){var p=particulas[j];
+  p.px=p.x;p.py=p.y;
+  p.vx*=Math.pow(p.arrasto,dt);p.vy=p.vy*Math.pow(p.arrasto,dt)+p.queda*dt;
+  p.x+=p.vx*dt;p.y+=p.vy*dt;p.vida-=dt/60;
+  if(p.vida<=0){particulas.splice(j,1);continue}
+  var frac=p.vida/p.vidaMax,alfa=Math.min(1,frac*1.6);
+  if(frac<.38)alfa*=.35+.65*Math.abs(Math.sin(t*.02+p.cintila)); /* cintilação final */
+  var cor=frac>.72?p.pal[0]:(frac>.34?p.pal[1]:p.pal[2]);
+  ctx.globalAlpha=alfa*.30;ctx.strokeStyle=cor;ctx.lineWidth=p.tam*2.6;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(p.px-p.vx*1.7,p.py-p.vy*1.7);ctx.lineTo(p.x,p.y);ctx.stroke();
+  ctx.globalAlpha=alfa;ctx.strokeStyle=cor;ctx.lineWidth=p.tam;
+  ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ requestAnimationFrame(passo);}
+function ligar(){if(reduz||rodando||!visivel||document.hidden)return;
+ rodando=true;ultimo=performance.now();requestAnimationFrame(passo);}
+function desligar(){rodando=false;}
+function desenhoEstatico(){ctx.clearRect(0,0,W,H);
+ [[.12,.4,0],[.88,.35,1],[.72,.65,2],[.28,.7,3]].forEach(function(b){
+  var cx=W*b[0],cy=H*b[1],pal=PALETAS[b[2]];
+  for(var k=0;k<26;k++){var a=k*6.283/26,r1=6,r2=17+((k*7)%9);
+   ctx.strokeStyle=pal[1];ctx.globalAlpha=.85;ctx.lineWidth=1.6;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);
+   ctx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);ctx.stroke();
+   ctx.fillStyle=pal[0];ctx.beginPath();
+   ctx.arc(cx+Math.cos(a)*(r2+3),cy+Math.sin(a)*(r2+3),1.7,0,6.283);ctx.fill();}});
+ ctx.globalAlpha=1;}
+el.addEventListener('click',function(ev){
+ if(ev.target.closest&&ev.target.closest('#fan-fechar'))return;
+ var r=el.getBoundingClientRect(),x=ev.clientX-r.left;
+ if(reduz){var pal=paleta();
+   for(var k=0;k<26;k++){var a=k*6.283/26;ctx.strokeStyle=pal[1];ctx.lineWidth=1.6;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(x+Math.cos(a)*6,H*.45+Math.sin(a)*6);
+    ctx.lineTo(x+Math.cos(a)*24,H*.45+Math.sin(a)*24);ctx.stroke();}
+   return;}
+ for(var i=0;i<3;i++)lancar(Math.max(14,Math.min(W-14,x+(i-1)*52+Math.random()*18-9)));
+ estourar({x:x,y:H*.40,pal:paleta()});
+ ligar();});
+document.getElementById('fan-fechar').addEventListener('click',function(ev){
+ ev.stopPropagation();desligar();el.remove();
+ try{sessionStorage.setItem('fan2027-fechado','1')}catch(e){}});
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){
+ visivel=en[0].isIntersecting;if(visivel)ligar();else desligar();}).observe(el);}
+document.addEventListener('visibilitychange',function(){if(document.hidden)desligar();else ligar();});
+window.addEventListener('resize',tamanho);
+tamanho();lancar(W*.2);lancar(W*.55);lancar(W*.82);ligar();
+})();
+</script>
+<!-- FELIZ-ANO-NOVO-2027-FIM -->
+
 
 <div class="sticky-head">
   <header class="topbar">
