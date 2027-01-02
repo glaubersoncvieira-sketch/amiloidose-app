@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>AmiloCast</title>
+    <link>https://amiloidosecardiaca.com.br/amilocast/</link>
+    <atom:link href="https://amiloidosecardiaca.com.br/amilocast/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>AmiloCast — atualização diária em amiloidose cardíaca, em episódios curtos, com leitura prática dos artigos e diretrizes novos. Apresentação de Glauberson Cardoso Vieira, médico cardiologista e intensivista, área de atuação: amiloidose cardíaca (CRM-MG 30.939; RQE Cardiologia 7.753; RQE Medicina Intensiva 32.723). Site: https://amiloidosecardiaca.com.br — Instagram: @dr.glaubersoncardoso — Newsletter gratuita: https://amiloidosecardiaca.substack.com. Conteúdo educacional; não substitui consulta médica.</description>
+    <language>pt-BR</language>
+    <copyright>© 2027 Glauberson Cardoso Vieira</copyright>
+    <lastBuildDate>Sat, 02 Jan 2027 16:10:00 -0300</lastBuildDate>
+    <itunes:author>Glauberson Cardoso Vieira</itunes:author>
+    <itunes:owner>
+      <itunes:name>Glauberson Cardoso Vieira</itunes:name>
+      <itunes:email>glaubersoncvieira@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://amiloidosecardiaca.com.br/amilocast/capa.jpg"/>
+    <image>
+      <url>https://amiloidosecardiaca.com.br/amilocast/capa.jpg</url>
+      <title>AmiloCast</title>
+      <link>https://amiloidosecardiaca.com.br/amilocast/</link>
+    </image>
+    <itunes:category text="Health &amp; Fitness">
+      <itunes:category text="Medicine"/>
+    </itunes:category>
+    <itunes:category text="Science"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>AmiloCast — 02/01/2027: amiloidose AL em diálise e transplante cardíaco em amiloidose</title>
+      <link>https://amiloidosecardiaca.com.br/amilocast/</link>
+      <guid isPermaLink="false">amilocast-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 07:02:58 -0300</pubDate>
+      <description>AmiloCast de hoje: amiloidose AL em diálise (362 pacientes; resposta hematológica profunda associada a sobrevida mediana de 63,8 vs 42 meses) e transplante cardíaco em amiloidose (113 transplantados; sobrevida em 5 anos de 77% na AL e 83% na ATTR). Fontes: Theodorakakou et al., American Journal of Hematology, DOI 10.1002/ajh.70532 (https://doi.org/10.1002/ajh.70532); editorial sobre transplante cardíaco em amiloidose, Revista Española de Cardiología, DOI 10.1016/j.rec.2026.07.010 (https://doi.org/10.1016/j.rec.2026.07.010). Site: https://amiloidosecardiaca.com.br — Instagram: @dr.glaubersoncardoso — Newsletter gratuita: https://amiloidosecardiaca.substack.com. Conteúdo educacional; não substitui consulta médica.</description>
+      <enclosure url="https://amiloidosecardiaca.com.br/amilocast/episodios/amilocast-2027-01-02.mp3" length="7305572" type="audio/mpeg"/>
+      <itunes:duration>455</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://amiloidosecardiaca.com.br/amilocast/capa.jpg"/>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>
